@@ -370,7 +370,10 @@ Item {
             live: false
             from: 0; to: 100
             value: playerModel.volume
-            onValueChanged: playerModel.sendVolume(value)
+            // Not onValueChanged: it also fires for values coming from the server,
+            // and sending those back makes the volume oscillate.
+            onPressedChanged: if (!pressed) playerModel.sendVolume(Math.round(value))
+            onMoved: if (!pressed) playerModel.sendVolume(Math.round(value))
             visible: hasModel
         }
     }

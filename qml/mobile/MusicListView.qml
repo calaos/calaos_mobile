@@ -140,7 +140,10 @@ Item {
                         value: modelData.volume
                         live: false
                         from: 0; to: 100
-                        onValueChanged: modelData.sendVolume(value)
+                        // Not onValueChanged: it also fires for values coming from the server,
+                        // and sending those back makes the volume oscillate.
+                        onPressedChanged: if (!pressed) modelData.sendVolume(Math.round(value))
+                        onMoved: if (!pressed) modelData.sendVolume(Math.round(value))
                     }
                 }
 

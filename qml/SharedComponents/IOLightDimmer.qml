@@ -6,7 +6,7 @@ import "."
 ItemBase {
     property variant modelData
 
-    height: Units.dp(80)
+    height: Units.dp(80) + roomExtra
 
     RowLayout {
 
@@ -30,10 +30,11 @@ ItemBase {
             iconState: modelData.stateInt > 0
         }
 
-        ScrollingText {
+        IOName {
             color: icon.iconState?"#ffda5a":"#3ab4d7"
             font { family: calaosFont.fontFamily; weight: Font.ExtraLight; pointSize: 12 }
             text: modelData.ioName
+            room: roomName
             clip: true
             Layout.fillWidth: true
 
@@ -74,7 +75,8 @@ ItemBase {
             left: parent.left; leftMargin: Units.dp(16)
             right: parent.right; rightMargin: Units.dp(16)
             verticalCenter: parent.verticalCenter
-            verticalCenterOffset: Units.dp(18)
+            //the name row grows downwards by roomExtra: follow it
+            verticalCenterOffset: Units.dp(18) + roomExtra / 2
             //bottom: parent.bottom; bottomMargin: Units.dp(14)
         }
         live: false

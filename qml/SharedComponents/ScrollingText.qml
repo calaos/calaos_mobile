@@ -13,6 +13,9 @@ Item {
 
     width: 200
     height: textItem.height
+    //Layouts size their items from the implicit size: without it a
+    //ColumnLayout (IOName) would squash the text to nothing.
+    implicitHeight: textItem.height
     clip: true
 
     Text {

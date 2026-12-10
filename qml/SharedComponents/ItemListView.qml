@@ -6,6 +6,9 @@ ListView {
     id: lst
 
     property bool showHeader: true
+    //Write each item's room under its name: for lists that mix rooms without
+    //section headers, the favorites
+    property bool showRoom: false
 
     Component {
         id: sectionHeading
@@ -132,6 +135,13 @@ ListView {
 
             onLoaded: {
                 item.modelData = Qt.binding(function() { return lst.model.getItemModel(model.index) })
+
+                //The "all lights" favorite lives in a pseudo room ("Special")
+                //that is not a room of the home: no room line for it
+                if ("roomName" in item && model.ioType !== Common.FavoritesLightsCount)
+                    item.roomName = Qt.binding(function() {
+                        return lst.showRoom && item.modelData ? item.modelData.room_name : ""
+                    })
             }
 
             anchors.horizontalCenter: parent.horizontalCenter

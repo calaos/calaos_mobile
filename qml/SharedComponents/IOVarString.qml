@@ -16,11 +16,12 @@ ItemBase {
             verticalCenter: parent.verticalCenter
         }
 
-        ScrollingText {
+        IOName {
             id: name
             color: "#3ab4d7"
             font { family: calaosFont.fontFamily; weight: Font.ExtraLight; pointSize: 12 }
             text: modelData.stateString == ""?modelData.ioName:modelData.stateString
+            room: roomName
             clip: true
             Layout.fillWidth: true
         }

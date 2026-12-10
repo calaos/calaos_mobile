@@ -29,6 +29,7 @@ ItemBase {
         fontFamily: calaosFont.fontFamily
         name: climate.name
         nameActive: climate.status.acting
+        roomName: root.roomName
         roomText: Logic.formatRoom(climate.devState ? climate.devState.current_temp : undefined, climate.point)
         modeVisible: climate.deviceKnown ? true : climate.mode !== ""
         modeText: climate.mode !== "" ? climate.modeLabel(climate.mode) : qsTr("Mode unknown")

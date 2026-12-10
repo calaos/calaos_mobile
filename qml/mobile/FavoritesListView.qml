@@ -10,6 +10,7 @@ Item {
     ItemListView {
         id: listViewFav
         model: favoritesModel
+        showRoom: true
 
         y: header.height
         width: parent.width

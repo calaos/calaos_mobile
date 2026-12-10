@@ -86,10 +86,11 @@ ItemBase {
             }
         }
 
-        ScrollingText {
+        IOName {
             color: root.deviceOn? Theme.yellowColor: Theme.blueColor
             font { family: calaosFont.fontFamily; weight: Font.ExtraLight; pointSize: 12 }
             text: root.modelData.ioName
+            room: root.roomName
             clip: true
             Layout.fillWidth: true
 

@@ -178,7 +178,9 @@ public:
         return io;
     }
 
-    //A room view model holding one IOBase per item, as RoomModel::load() builds it
+    //A room view model holding one IOBase per item, as RoomModel::load() builds it.
+    //An item's "room_name" key, not a wire field, stands for the room RoomModel
+    //stamps on its IOs (and cloneIO() carries into the favorites).
     Q_INVOKABLE QObject *makeRoom(const QVariantList &items)
     {
         auto *room = new RoomModel(nullptr, &con);
@@ -186,6 +188,7 @@ public:
         {
             IOBase *io = new IOBase(nullptr, &con, IOBase::IOOutput);
             io->load(v.toMap());
+            io->update_room_name(v.toMap().value(QStringLiteral("room_name")).toString());
             room->appendRow(io);
         }
         QQmlEngine::setObjectOwnership(room, QQmlEngine::CppOwnership);

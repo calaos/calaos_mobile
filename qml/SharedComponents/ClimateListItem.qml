@@ -12,6 +12,8 @@ Item {
     property string name
     property bool nameActive: false
     property string roomText
+    //Room the device belongs to, in lists that mix rooms (favorites)
+    property string roomName
     property bool modeVisible: true
     property string modeText
     property string modeIcon: "help"
@@ -67,6 +69,30 @@ Item {
                     color: root.nameActive ? Theme.yellowColor : Theme.blueColor
                     font { family: root.fontFamily; weight: Font.ExtraLight; pointSize: 12 }
                     text: root.name
+                }
+
+                Row {
+                    objectName: "roomName"
+                    visible: root.roomName !== ""
+                    spacing: Units.dp(4)
+                    Layout.maximumWidth: Units.dp(110)
+                    clip: true
+
+                    Image {
+                        anchors.verticalCenter: parent.verticalCenter
+                        source: calaosApp.getPictureSized("icon_room")
+                        fillMode: Image.PreserveAspectFit
+                        sourceSize: Qt.size(Units.dp(12), Units.dp(12))
+                        width: Units.dp(12); height: Units.dp(12)
+                        opacity: 0.7
+                    }
+
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        color: Theme.mutedColor
+                        font { family: root.fontFamily; weight: Font.Light; pointSize: 10 }
+                        text: root.roomName
+                    }
                 }
 
                 Text {

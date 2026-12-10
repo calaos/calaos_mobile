@@ -6,7 +6,7 @@ ItemBase {
     property variant modelData
 
     height: colorLayout.implicitHeight +
-            Units.dp(40) //default height + sliders
+            Units.dp(40) + roomExtra //default height + sliders
 
     RowLayout {
         id: row
@@ -15,7 +15,8 @@ ItemBase {
             left: parent.left; leftMargin: Units.dp(8)
             right: parent.right; rightMargin: Units.dp(8)
             verticalCenter: parent.top
-            verticalCenterOffset: Units.dp(22)
+            //keep the row's top in place when the room line makes it taller
+            verticalCenterOffset: Units.dp(22) + roomExtra / 2
         }
 
         AnimatedIcon {
@@ -33,10 +34,11 @@ ItemBase {
                        modelData.rgbColor.b > 0
         }
 
-        ScrollingText {
+        IOName {
             color: icon.iconState?"#ffda5a":"#3ab4d7"
             font { family: calaosFont.fontFamily; weight: Font.ExtraLight; pointSize: 12 }
             text: modelData.ioName
+            room: roomName
             clip: true
             Layout.fillWidth: true
 

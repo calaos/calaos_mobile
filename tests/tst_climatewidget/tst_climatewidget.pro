@@ -30,6 +30,7 @@ SOURCES += \
     tst_climatewidget.cpp
 
 OTHER_FILES += \
+    tst_itemroom.qml \
     tst_climatelogic.qml \
     tst_timerangelogic.qml \
     tst_timerangeeditor.qml \

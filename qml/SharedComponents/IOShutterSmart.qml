@@ -5,7 +5,7 @@ import "."
 ItemBase {
     property variant modelData
 
-    height: Units.dp(130)
+    height: Units.dp(130) + roomExtra
 
     RowLayout {
         id: row
@@ -17,11 +17,12 @@ ItemBase {
             verticalCenterOffset: Units.dp(-40)
         }
 
-        ScrollingText {
+        IOName {
             id: name
             color: !modelData.stateShutterBool?"#ffda5a":"#3ab4d7"
             font { family: calaosFont.fontFamily; weight: Font.ExtraLight; pointSize: 12 }
             text: modelData.ioName
+            room: roomName
             clip: true
             Layout.fillWidth: true
 

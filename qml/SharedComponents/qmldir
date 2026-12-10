@@ -55,5 +55,6 @@ CalaosCheck 1.0 CalaosCheck.qml
 CalaosCombo 1.0 CalaosCombo.qml
 singleton Theme 1.0 Theme.qml
 ScrollingText 1.0 ScrollingText.qml
+IOName 1.0 IOName.qml
 SensorStatusIcon 1.0 SensorStatusIcon.qml
 SingleShotTimer 1.0 SingleShotTimer.qml

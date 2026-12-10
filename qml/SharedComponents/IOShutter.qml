@@ -22,10 +22,11 @@ ItemBase {
             Layout.preferredWidth: width
         }
 
-        ScrollingText {
+        IOName {
             color: !modelData.stateBool?"#ffda5a":"#3ab4d7"
             font { family: calaosFont.fontFamily; weight: Font.ExtraLight; pointSize: 12 }
             text: modelData.ioName
+            room: roomName
             clip: true
             Layout.fillWidth: true
 

@@ -171,6 +171,15 @@ class IOBase: public QObject, public QStandardItem
 
     QML_READONLY_PROPERTY(QColor, rgbColor)
 
+    //Colour temperature in kelvin; 0 when unknown or not announced. The
+    //control exists only if hasColorTemp, i.e. both bounds are announced.
+    Q_PROPERTY(bool hasColorTemp READ getHasColorTemp NOTIFY colorTempChange)
+    Q_PROPERTY(int colorTemp READ getColorTemp NOTIFY colorTempChange)
+    Q_PROPERTY(int colorTempMin READ getColorTempMin NOTIFY colorTempChange)
+    Q_PROPERTY(int colorTempMax READ getColorTempMax NOTIFY colorTempChange)
+    //"color" or "temp" (RGB only), empty when not announced
+    Q_PROPERTY(QString colorMode READ getColorMode NOTIFY colorTempChange)
+
     //Status
     QML_READONLY_PROPERTY(bool, hasStatusInfo)
 
@@ -211,6 +220,14 @@ public:
     //the number, unique among the commands sent through this io.
     Q_INVOKABLE int sendStringValue(QString value);
     Q_INVOKABLE void sendIntValue(double value);
+    //Sent as is: rounding and clamping to the bounds is the caller's job
+    Q_INVOKABLE void sendColorTemp(int kelvin);
+
+    bool getHasColorTemp() const;
+    int getColorTemp() const;
+    int getColorTempMin() const;
+    int getColorTempMax() const;
+    QString getColorMode() const;
 
     bool hasDevice() const;
     QVariantMap getDevice() const;
@@ -260,6 +277,7 @@ private slots:
 
 signals:
     void stateChange();
+    void colorTempChange();
     void deviceChange();
     //The server answered success:false to a command sent for this io
     void commandRefused();

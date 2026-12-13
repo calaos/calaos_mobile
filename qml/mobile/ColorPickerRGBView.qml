@@ -20,6 +20,8 @@ Item {
         slider_blue.value = itemColor.rgbColor.b * 255
     }
 
+    readonly property bool hasCt: itemColor ? itemColor.hasColorTemp : false
+    readonly property bool whiteMode: hasCt && itemColor.colorMode === "temp"
     property alias colorPreview: colorPrev.color
 
     function updatePreview() {
@@ -37,8 +39,22 @@ Item {
                 right: parent.right; rightMargin: Units.dp(16)
             }
 
+            ColorModeSwitch {
+                visible: hasCt
+                Layout.fillWidth: true
+                modelData: itemColor
+                lastColor: colorPreview
+            }
+
+            ColorTempControl {
+                visible: hasCt && whiteMode
+                Layout.fillWidth: true
+                modelData: itemColor
+            }
+
             CalaosSlider {
                 id: slider_red
+                visible: !whiteMode
                 Layout.fillWidth: true
 
                 live: true
@@ -63,6 +79,7 @@ Item {
 
             CalaosSlider {
                 id: slider_green
+                visible: !whiteMode
                 Layout.fillWidth: true
 
                 live: true
@@ -85,6 +102,7 @@ Item {
 
             CalaosSlider {
                 id: slider_blue
+                visible: !whiteMode
                 Layout.fillWidth: true
 
                 live: true
@@ -106,6 +124,7 @@ Item {
             }
 
             Rectangle {
+                visible: !whiteMode
 
                 Layout.fillWidth: true
                 Layout.preferredHeight: Units.dp(100)
@@ -128,6 +147,7 @@ Item {
             Item { Layout.preferredHeight: Units.dp(20); Layout.fillWidth: true }
 
             CalaosItemBase {
+                visible: !whiteMode
                 text: qsTr("Set color")
                 Layout.preferredWidth: Units.dp(200)
                 Layout.preferredHeight: Units.dp(40)

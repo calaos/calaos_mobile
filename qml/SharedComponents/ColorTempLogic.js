@@ -1,0 +1,99 @@
+.pragma library
+
+//Pure helpers behind the colour-temperature controls. Nothing here is
+//optimistic: the UI shows what the server announced and these functions only
+//decide what to offer and what to send.
+
+var WARM = 2700
+var NEUTRAL = 4000
+var COLD = 6500
+
+//Anchors of the approximate colour of white at a given temperature
+var STOPS = [
+    { k: 2200, c: [0xff, 0xb2, 0x5e] },
+    { k: 2700, c: [0xff, 0xc8, 0x90] },
+    { k: 4000, c: [0xff, 0xf0, 0xdc] },
+    { k: 5500, c: [0xf4, 0xf6, 0xff] },
+    { k: 6500, c: [0xc3, 0xd8, 0xff] }
+]
+
+//The control exists only when the server announced both bounds
+function hasBounds(min, max) {
+    return min > 0 && max > min
+}
+
+//Rounded and clamped to the announced bounds: what set_ct may carry
+function clampKelvin(k, min, max) {
+    var v = Math.round(k)
+    if (v < min) return min
+    if (v > max) return max
+    return v
+}
+
+//Presets offered for [min, max]. A preset outside the bounds is replaced by
+//the bound it fell off (kind "min" or "max"); two presets falling off the same
+//side give a single chip. Each chip: { kind, kelvin }.
+function chips(min, max) {
+    var presets = [
+        { kind: "warm", kelvin: WARM },
+        { kind: "neutral", kelvin: NEUTRAL },
+        { kind: "cold", kelvin: COLD }
+    ]
+    var out = []
+    var haveMin = false
+    var haveMax = false
+    for (var i = 0; i < presets.length; ++i) {
+        var p = presets[i]
+        if (p.kelvin < min) {
+            if (!haveMin) out.push({ kind: "min", kelvin: min })
+            haveMin = true
+        } else if (p.kelvin > max) {
+            if (!haveMax) out.push({ kind: "max", kelvin: max })
+            haveMax = true
+        } else {
+            out.push(p)
+        }
+    }
+    return out
+}
+
+//A chip is on when the current value is exactly its temperature
+function chipActive(chip, value) {
+    return value > 0 && value === chip.kelvin
+}
+
+//Temperature sent when switching an RGB light to white: the last known one,
+//else the middle of the bounds
+function whiteTarget(lastKnown, min, max) {
+    if (lastKnown > 0) return clampKelvin(lastKnown, min, max)
+    return clampKelvin((min + max) / 2, min, max)
+}
+
+function valueText(k) {
+    return k > 0 ? k + " K" : "—"
+}
+
+function hex2(n) {
+    var s = Math.round(n).toString(16)
+    return s.length < 2 ? "0" + s : s
+}
+
+//Colour of white at temperature k, interpolated piecewise between STOPS
+function swatchColor(k) {
+    var last = STOPS.length - 1
+    var c
+    if (k <= STOPS[0].k) {
+        c = STOPS[0].c
+    } else if (k >= STOPS[last].k) {
+        c = STOPS[last].c
+    } else {
+        var i = 0
+        while (k > STOPS[i + 1].k) ++i
+        var a = STOPS[i], b = STOPS[i + 1]
+        var t = (k - a.k) / (b.k - a.k)
+        c = [a.c[0] + (b.c[0] - a.c[0]) * t,
+             a.c[1] + (b.c[1] - a.c[1]) * t,
+             a.c[2] + (b.c[2] - a.c[2]) * t]
+    }
+    return "#" + hex2(c[0]) + hex2(c[1]) + hex2(c[2])
+}

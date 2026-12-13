@@ -4,8 +4,14 @@ import QtQuick.Controls
 import "."
 
 ItemBase {
+    id: dimmerItem
     property variant modelData
 
+    height: Units.dp(80) + roomExtra + (modelData.hasColorTemp ? ctFold.height : 0)
+
+    Item {
+    id: main
+    anchors { left: parent.left; right: parent.right; top: parent.top }
     height: Units.dp(80) + roomExtra
 
     RowLayout {
@@ -88,5 +94,17 @@ ItemBase {
                 modelData.sendIntValue(Math.round(value))
             }
         }
+    }
+    }
+
+    ColorTempFold {
+        id: ctFold
+        visible: modelData.hasColorTemp
+        anchors {
+            left: parent.left; leftMargin: Units.dp(16)
+            right: parent.right; rightMargin: Units.dp(16)
+            top: main.bottom
+        }
+        modelData: dimmerItem.modelData
     }
 }

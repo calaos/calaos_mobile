@@ -1,0 +1,177 @@
+import QtQuick
+import QtQuick.Layouts
+import "."
+import "ColorTempLogic.js" as Logic
+
+//Temperature slider, end captions and preset chips. Never optimistic: the
+//handle follows the value announced by the server and set_ct goes out on release.
+Item {
+    id: root
+
+    property variant modelData
+
+    readonly property int minK: modelData ? modelData.colorTempMin : 0
+    readonly property int maxK: modelData ? modelData.colorTempMax : 0
+    readonly property int currentK: modelData ? modelData.colorTemp : 0
+    readonly property bool known: currentK > 0
+
+    implicitHeight: col.implicitHeight
+    height: implicitHeight
+
+    function chipText(chip) {
+        switch (chip.kind) {
+        case "warm": return qsTr("Warm %1 K").arg(chip.kelvin)
+        case "neutral": return qsTr("Neutral %1 K").arg(chip.kelvin)
+        case "cold": return qsTr("Cold %1 K").arg(chip.kelvin)
+        case "min": return qsTr("Min %1 K").arg(chip.kelvin)
+        default: return qsTr("Max %1 K").arg(chip.kelvin)
+        }
+    }
+
+    ColumnLayout {
+        id: col
+        anchors { left: parent.left; right: parent.right }
+        spacing: Units.dp(4)
+
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: Units.dp(12)
+
+            CalaosSlider {
+                id: slider
+                Layout.fillWidth: true
+                Layout.preferredHeight: Units.dp(44)
+                live: true
+                from: root.minK
+                to: root.maxK
+                stepSize: 1
+                opacity: root.known ? 1 : 0.5
+
+                Binding {
+                    target: slider
+                    property: "value"
+                    value: root.known ? root.currentK : slider.from
+                    when: !slider.pressed
+                }
+
+                onPressedChanged: {
+                    if (!pressed && root.modelData)
+                        root.modelData.sendColorTemp(Logic.clampKelvin(value, root.minK, root.maxK))
+                }
+
+                customBackground: Component {
+                    Rectangle {
+                        radius: Units.dp(3)
+                        //a 6 dp rail on a 4 dp background item
+                        anchors.centerIn: parent
+                        width: parent.width
+                        height: Units.dp(6)
+                        gradient: Gradient {
+                            orientation: Gradient.Horizontal
+                            GradientStop { position: 0; color: Logic.swatchColor(root.minK) }
+                            GradientStop { position: 0.2; color: Logic.swatchColor(root.minK + (root.maxK - root.minK) * 0.2) }
+                            GradientStop { position: 0.5; color: Logic.swatchColor(root.minK + (root.maxK - root.minK) * 0.5) }
+                            GradientStop { position: 0.8; color: Logic.swatchColor(root.minK + (root.maxK - root.minK) * 0.8) }
+                            GradientStop { position: 1; color: Logic.swatchColor(root.maxK) }
+                        }
+                    }
+                }
+
+                handle: Rectangle {
+                    visible: root.known
+                    width: Units.dp(20); height: Units.dp(20)
+                    radius: width / 2
+                    color: Logic.swatchColor(slider.value)
+                    border { width: Units.dp(2); color: "#ffffff" }
+                    x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
+                    y: slider.topPadding + (slider.availableHeight - height) / 2
+                }
+            }
+
+            Rectangle {
+                visible: !root.known
+                Layout.preferredWidth: Units.dp(56)
+                Layout.preferredHeight: Units.dp(14)
+                radius: Units.dp(4)
+                color: Theme.colorAlpha("#ffffff", 0.15)
+            }
+
+            Text {
+                visible: root.known
+                text: Logic.valueText(root.currentK)
+                color: "#ffffff"
+                font { family: calaosFont.fontFamily; pointSize: 11 }
+                Layout.minimumWidth: Units.dp(56)
+                horizontalAlignment: Text.AlignRight
+            }
+        }
+
+        RowLayout {
+            Layout.fillWidth: true
+            Layout.leftMargin: Units.dp(4)
+            Layout.rightMargin: Units.dp(4)
+
+            Text {
+                text: qsTr("Warm %1 K").arg(root.minK)
+                color: Theme.mutedColor
+                font { family: calaosFont.fontFamily; pixelSize: Units.dp(11) }
+            }
+            Item { Layout.fillWidth: true }
+            Text {
+                text: qsTr("Cold %1 K").arg(root.maxK)
+                color: Theme.mutedColor
+                font { family: calaosFont.fontFamily; pixelSize: Units.dp(11) }
+            }
+        }
+
+        Flow {
+            Layout.fillWidth: true
+            Layout.topMargin: Units.dp(4)
+            spacing: Units.dp(8)
+
+            Repeater {
+                model: Logic.chips(root.minK, root.maxK)
+
+                delegate: Rectangle {
+                    id: chip
+                    required property var modelData
+                    readonly property bool on: Logic.chipActive(modelData, root.currentK)
+
+                    height: Units.dp(44)
+                    width: chipRow.implicitWidth + Units.dp(28)
+                    radius: Units.dp(999)
+                    color: on ? Theme.colorAlpha(Theme.blueColor, 0.2) : "transparent"
+                    border {
+                        width: Units.dp(1)
+                        color: on ? Theme.blueColor : Theme.borderColor
+                    }
+
+                    Row {
+                        id: chipRow
+                        anchors.centerIn: parent
+                        spacing: Units.dp(8)
+
+                        Rectangle {
+                            width: Units.dp(14); height: Units.dp(14)
+                            radius: width / 2
+                            anchors.verticalCenter: parent.verticalCenter
+                            color: Logic.swatchColor(chip.modelData.kelvin)
+                        }
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: root.chipText(chip.modelData)
+                            color: chip.on ? "#ffffff" : Theme.mutedColor
+                            font { family: calaosFont.fontFamily; pointSize: 11 }
+                        }
+                    }
+
+                    MouseArea {
+                        anchors.fill: parent
+                        onClicked: root.modelData.sendColorTemp(
+                                       Logic.clampKelvin(chip.modelData.kelvin, root.minK, root.maxK))
+                    }
+                }
+            }
+        }
+    }
+}

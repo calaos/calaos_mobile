@@ -474,6 +474,40 @@ void IOBase::sendIntValue(double value)
             "set_state");
 }
 
+void IOBase::sendColorTemp(int kelvin)
+{
+    connection->sendCommand(ioData[JsonKeys::Id].toString(),
+            QString("set_ct %1").arg(kelvin),
+            ioType == IOOutput?"output":"input",
+            "set_state");
+}
+
+int IOBase::getColorTempMin() const
+{
+    return Common::toIntSafe(ioData.value(JsonKeys::ColorTempMin), 0, "IOBase.color_temp_min");
+}
+
+int IOBase::getColorTempMax() const
+{
+    return Common::toIntSafe(ioData.value(JsonKeys::ColorTempMax), 0, "IOBase.color_temp_max");
+}
+
+bool IOBase::getHasColorTemp() const
+{
+    return getColorTempMin() > 0 && getColorTempMax() > getColorTempMin();
+}
+
+int IOBase::getColorTemp() const
+{
+    if (!ioData.contains(JsonKeys::ColorTemp)) return 0;
+    return Common::toIntSafe(ioData.value(JsonKeys::ColorTemp), 0, "IOBase.color_temp");
+}
+
+QString IOBase::getColorMode() const
+{
+    return ioData.value(JsonKeys::ColorMode).toString();
+}
+
 bool IOBase::getStateBool()
 {
     if (ioData[JsonKeys::State].toString() == "true")
@@ -700,6 +734,12 @@ void IOBase::outputChanged(QString id, QString key, QString value)
     {
         ioData[JsonKeys::Name] = value;
         update_ioName(value);
+    }
+    else if (key == JsonKeys::ColorTemp || key == JsonKeys::ColorTempMin ||
+             key == JsonKeys::ColorTempMax || key == JsonKeys::ColorMode)
+    {
+        ioData[key] = value;
+        emit colorTempChange();
     }
 }
 

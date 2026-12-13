@@ -19,6 +19,7 @@ Dialog {
     text: qsTr("Change the color of the light")
     hasActions: true
     positiveButtonText: qsTr("Change color")
+    positiveButtonEnabled: !whiteMode
     negativeButtonText: qsTr("Cancel")
 
     onAccepted: {
@@ -32,6 +33,8 @@ Dialog {
         slider_blue.value = __item.rgbColor.b * 255
     }
 
+    readonly property bool hasCt: __item ? __item.hasColorTemp : false
+    readonly property bool whiteMode: hasCt && __item.colorMode === "temp"
     property alias colorPreview: colorPrev.color
 
     function updatePreview() {
@@ -46,8 +49,22 @@ Dialog {
             right: parent.right; rightMargin: Units.dp(16)
         }
 
+        ColorModeSwitch {
+            visible: hasCt
+            Layout.fillWidth: true
+            modelData: dlg.__item
+            lastColor: colorPreview
+        }
+
+        ColorTempControl {
+            visible: hasCt && whiteMode
+            Layout.fillWidth: true
+            modelData: dlg.__item
+        }
+
         CalaosSlider {
             id: slider_red
+            visible: !whiteMode
             Layout.fillWidth: true
 
             live: true
@@ -73,6 +90,7 @@ Dialog {
 
         CalaosSlider {
             id: slider_green
+            visible: !whiteMode
             Layout.fillWidth: true
 
             live: true
@@ -96,6 +114,7 @@ Dialog {
 
         CalaosSlider {
             id: slider_blue
+            visible: !whiteMode
             Layout.fillWidth: true
 
             live: true
@@ -118,6 +137,7 @@ Dialog {
         }
 
         Rectangle {
+            visible: !whiteMode
 
             Layout.fillWidth: true
             Layout.preferredHeight: Units.dp(100)

@@ -30,7 +30,7 @@ RowLayout {
             Text {
                 anchors.centerIn: parent
                 text: seg.modelData.label
-                color: seg.active ? Theme.blueColor : Theme.mutedColor
+                color: seg.active ? Theme.whiteColor : Theme.mutedColor
                 font { family: calaosFont.fontFamily; pointSize: 12 }
             }
 

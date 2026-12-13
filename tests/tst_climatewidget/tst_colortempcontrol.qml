@@ -152,6 +152,51 @@ TestCase {
         verify(harness.sent()[0].indexOf("set_ct " + shown) >= 0, harness.sent()[0] + " vs " + shown)
     }
 
+    function drag(f, from, to) {
+        var slider = findSlider(f.item)
+        mousePress(slider, slider.width * from, slider.height / 2)
+        mouseMove(slider, slider.width * to, slider.height / 2)
+        mouseRelease(slider, slider.width * to, slider.height / 2)
+        return slider
+    }
+
+    function echo(f, kelvin) {
+        harness.pushOutput(f.item.modelData.ioId, "color_temp", String(kelvin))
+    }
+
+    function test_releaseHoldsTheValueUntilTheEcho() {
+        var f = frameOf(controlComponent, { modelData: ct("h", "light_dimmer", 3000, "temp") })
+        var slider = drag(f, 0.5, 0.9)
+        var released = Math.round(slider.value)
+        verify(released > 4000)
+        compare(kelvinTexts(f.item, [])[0], released + " K")
+        compare(Math.round(slider.value), released)
+        compare(f.item.currentK, 3000)
+        compare(chipsOn(f.item).length, 0)
+        //an echo within 1 % releases the hold and the server value shows
+        echo(f, released + 20)
+        compare(f.item.pendingK, 0)
+        compare(kelvinTexts(f.item, [])[0], (released + 20) + " K")
+    }
+
+    function test_releaseWithoutEchoFallsBackToTheServerValue() {
+        var f = frameOf(controlComponent, { modelData: ct("t", "light_dimmer", 3000, "temp") })
+        var slider = drag(f, 0.5, 0.9)
+        verify(f.item.pendingK > 4000)
+        tryCompare(f.item, "pendingK", 0, 5000)
+        compare(kelvinTexts(f.item, [])[0], "3000 K")
+        compare(Math.round(slider.value), 3000)
+    }
+
+    function test_echoFarFromTheReleaseKeepsTheHold() {
+        var f = frameOf(controlComponent, { modelData: ct("e", "light_dimmer", 3000, "temp") })
+        drag(f, 0.5, 0.9)
+        var held = f.item.pendingK
+        echo(f, 2600)
+        compare(f.item.pendingK, held)
+        compare(chipsOn(f.item).length, 0)
+    }
+
     function test_dragOnUnknownValueShowsTheHandle() {
         var f = frameOf(controlComponent, { modelData: ct("u", "light_dimmer", 0, "temp") })
         compare(kelvinTexts(f.item, []).length, 0)
@@ -178,6 +223,14 @@ TestCase {
         shot(f, "dimmer-unfolded-warm-chip.png")
 
         shot(frameOf(dimmerComponent, { modelData: lamp("sp", "light_dimmer", {}) }), "dimmer-without-ct.png")
+
+        var off = frameOf(dimmerComponent, { modelData: lamp("so", "light_dimmer",
+            { state: "false", color_temp_min: "2200", color_temp_max: "6500", color_mode: "temp", color_temp: "2703" }) })
+        for (var j = 0; j < off.item.children.length; j++)
+            if (off.item.children[j].unfolded !== undefined)
+                off.item.children[j].unfolded = true
+        waitForRendering(off)
+        shot(off, "dimmer-off.png")
     }
 
     function test_shotsRgb() {

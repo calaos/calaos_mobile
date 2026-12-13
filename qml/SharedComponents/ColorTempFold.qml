@@ -9,6 +9,7 @@ Item {
 
     property variant modelData
     property bool unfolded: false
+    property color textColor: Theme.whiteColor
 
     implicitHeight: col.implicitHeight
     height: implicitHeight
@@ -28,7 +29,7 @@ Item {
 
                 Text {
                     text: qsTr("Color temperature")
-                    color: "#ffffff"
+                    color: root.textColor
                     font { family: calaosFont.fontFamily; pointSize: 11 }
                 }
                 Text {
@@ -38,9 +39,14 @@ Item {
                     Layout.fillWidth: true
                 }
                 Text {
-                    text: root.unfolded ? qsTr("Adjust ▴") : qsTr("Adjust ▾")
+                    text: qsTr("Adjust")
                     color: Theme.blueColor
                     font { family: calaosFont.fontFamily; pointSize: 11 }
+                }
+                ClimateIcon {
+                    name: root.unfolded ? "chevronU" : "chevronD"
+                    size: Units.dp(16)
+                    color: Theme.blueColor
                 }
             }
 
@@ -54,6 +60,7 @@ Item {
             visible: root.unfolded
             Layout.fillWidth: true
             modelData: root.modelData
+            textColor: root.textColor
         }
     }
 }

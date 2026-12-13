@@ -3,19 +3,35 @@ import QtQuick.Layouts
 import "."
 import "ColorTempLogic.js" as Logic
 
-//Temperature slider, end captions and preset chips. Never optimistic: the
-//handle follows the value announced by the server and set_ct goes out on release.
+//Temperature slider, end captions and preset chips. set_ct goes out on release;
+//the handle and value stay where it was released until the server echoes (1 %)
+//or 4 s, then follow the server again. Chips only ever follow the server.
 Item {
     id: root
 
     property variant modelData
+    property color textColor: Theme.whiteColor
+    //kelvin released and not yet echoed, 0 when none
+    property int pendingK: 0
 
     readonly property int minK: modelData ? modelData.colorTempMin : 0
     readonly property int maxK: modelData ? modelData.colorTempMax : 0
     readonly property int currentK: modelData ? modelData.colorTemp : 0
     readonly property bool known: currentK > 0
     //what set_ct will carry on release while the handle is held
-    readonly property int shownK: slider.pressed ? Logic.clampKelvin(slider.value, minK, maxK) : currentK
+    readonly property int shownK: slider.pressed ? Logic.clampKelvin(slider.value, minK, maxK)
+                                                  : (pendingK > 0 ? pendingK : currentK)
+
+    onCurrentKChanged: {
+        if (pendingK > 0 && Logic.near(currentK, pendingK))
+            pendingK = 0
+    }
+
+    Timer {
+        id: pendingTimer
+        interval: 4000
+        onTriggered: root.pendingK = 0
+    }
 
     implicitHeight: col.implicitHeight
     height: implicitHeight
@@ -53,12 +69,21 @@ Item {
                     target: slider
                     property: "value"
                     value: root.known ? root.currentK : slider.from
-                    when: !slider.pressed
+                    when: !slider.pressed && root.pendingK === 0
                 }
 
                 onPressedChanged: {
-                    if (!pressed && root.modelData)
-                        root.modelData.sendColorTemp(Logic.clampKelvin(value, root.minK, root.maxK))
+                    if (pressed) {
+                        root.pendingK = 0
+                        pendingTimer.stop()
+                    } else if (root.modelData) {
+                        var k = Logic.clampKelvin(value, root.minK, root.maxK)
+                        root.modelData.sendColorTemp(k)
+                        if (!Logic.near(root.currentK, k)) {
+                            root.pendingK = k
+                            pendingTimer.restart()
+                        }
+                    }
                 }
 
                 customBackground: Component {
@@ -84,7 +109,7 @@ Item {
                     width: Units.dp(20); height: Units.dp(20)
                     radius: width / 2
                     color: Logic.swatchColor(slider.value)
-                    border { width: Units.dp(2); color: "#ffffff" }
+                    border { width: Units.dp(2); color: root.textColor }
                     x: slider.leftPadding + slider.visualPosition * (slider.availableWidth - width)
                     y: slider.topPadding + (slider.availableHeight - height) / 2
                 }
@@ -95,13 +120,13 @@ Item {
                 Layout.preferredWidth: Units.dp(56)
                 Layout.preferredHeight: Units.dp(14)
                 radius: Units.dp(4)
-                color: Theme.colorAlpha("#ffffff", 0.15)
+                color: Theme.colorAlpha(root.textColor, 0.15)
             }
 
             Text {
                 visible: root.known || slider.pressed
                 text: Logic.valueText(root.shownK)
-                color: "#ffffff"
+                color: root.textColor
                 font { family: calaosFont.fontFamily; pointSize: 11 }
                 Layout.minimumWidth: Units.dp(56)
                 horizontalAlignment: Text.AlignRight
@@ -141,7 +166,7 @@ Item {
 
                     height: Units.dp(44)
                     width: chipRow.implicitWidth + Units.dp(28)
-                    radius: Units.dp(999)
+                    radius: height / 2
                     color: "transparent"
                     border {
                         width: Units.dp(1)

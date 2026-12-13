@@ -9,6 +9,12 @@ Item {
     property QtObject itemColor
     property var itemCallback
 
+    //the shader paints over it; it is what the page shows when it cannot render
+    Rectangle {
+        anchors.fill: parent
+        color: Theme.backgroundColor
+    }
+
     CalaosBackground {
         anchors.fill: parent
     }

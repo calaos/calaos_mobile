@@ -205,6 +205,11 @@ public:
             emit con.eventOutputChange(id, QStringLiteral("state"), state);
     }
 
+    Q_INVOKABLE void pushOutput(const QString &id, const QString &key, const QString &value)
+    {
+        emit con.eventOutputChange(id, key, value);
+    }
+
     //The answer of the server to the command `seq` of an io, in the order the test likes
     Q_INVOKABLE void pushAnswer(const QString &id, int seq, bool ok) { emit con.eventCommandAnswered(id, seq, ok); }
 

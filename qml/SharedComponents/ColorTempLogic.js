@@ -60,7 +60,12 @@ function chips(min, max) {
 //A chip is on within 1 % of its temperature: a mired light echoes 2700 K as
 //2703 K and 6500 K as 6494 K. chip.kelvin is already inside the bounds.
 function chipActive(chip, value) {
-    return value > 0 && Math.abs(value - chip.kelvin) <= chip.kelvin * 0.01
+    return near(value, chip.kelvin)
+}
+
+//Same 1 % tolerance, to match a server echo against the value just sent
+function near(value, target) {
+    return value > 0 && Math.abs(value - target) <= target * 0.01
 }
 
 //Temperature sent when switching an RGB light to white: the last known one,

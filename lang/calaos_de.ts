@@ -980,7 +980,7 @@
 <context>
     <name>ColorPickerRGBView</name>
     <message>
-        <location filename="../qml/mobile/ColorPickerRGBView.qml" line="151"/>
+        <location filename="../qml/mobile/ColorPickerRGBView.qml" line="157"/>
         <source>Set color</source>
         <translation>Farbe einstellen</translation>
     </message>
@@ -996,29 +996,29 @@
 <context>
     <name>ColorTempControl</name>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="25"/>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="117"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="41"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="142"/>
         <source>Warm %1 K</source>
         <translation>Warm %1 K</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="26"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="42"/>
         <source>Neutral %1 K</source>
         <translation>Neutral %1 K</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="27"/>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="123"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="43"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="148"/>
         <source>Cold %1 K</source>
         <translation>Kalt %1 K</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="28"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="44"/>
         <source>Min %1 K</source>
         <translation>Min %1 K</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="29"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="45"/>
         <source>Max %1 K</source>
         <translation>Max %1 K</translation>
     </message>
@@ -1026,19 +1026,22 @@
 <context>
     <name>ColorTempFold</name>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempFold.qml" line="30"/>
+        <location filename="../qml/SharedComponents/ColorTempFold.qml" line="31"/>
         <source>Color temperature</source>
         <translation>Farbtemperatur</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempFold.qml" line="41"/>
-        <source>Adjust ▴</source>
-        <translation>Anpassen ▴</translation>
+        <location filename="../qml/SharedComponents/ColorTempFold.qml" line="42"/>
+        <source>Adjust</source>
+        <translation>Anpassen</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempFold.qml" line="41"/>
+        <source>Adjust ▴</source>
+        <translation type="vanished">Anpassen ▴</translation>
+    </message>
+    <message>
         <source>Adjust ▾</source>
-        <translation>Anpassen ▾</translation>
+        <translation type="vanished">Anpassen ▾</translation>
     </message>
 </context>
 <context>

@@ -91,6 +91,12 @@ inline constexpr QLatin1StringView Hits{"hits"};
 inline constexpr QLatin1StringView State{"state"};
 inline constexpr QLatin1StringView Value{"value"};
 
+//--- Colour temperature (absent when the io has none) -----------------------
+inline constexpr QLatin1StringView ColorTemp{"color_temp"};
+inline constexpr QLatin1StringView ColorTempMin{"color_temp_min"};
+inline constexpr QLatin1StringView ColorTempMax{"color_temp_max"};
+inline constexpr QLatin1StringView ColorMode{"color_mode"};
+
 //--- Room contents ----------------------------------------------------------
 //v2 nests two lists under "items", v3 puts a flat list there.
 inline constexpr QLatin1StringView Items{"items"};

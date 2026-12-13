@@ -2,6 +2,10 @@ module SharedComponents
 
 CalaosItemBase 1.0 CalaosItemBase.qml
 CalaosSlider 1.0 CalaosSlider.qml
+ColorTempControl 1.0 ColorTempControl.qml
+ColorTempFold 1.0 ColorTempFold.qml
+ColorTempSwatch 1.0 ColorTempSwatch.qml
+ColorModeSwitch 1.0 ColorModeSwitch.qml
 Fonts 1.0 Fonts.qml
 IOAnalogStyled 1.0 IOAnalogStyled.qml
 IOBinaryDevice 1.0 IOBinaryDevice.qml

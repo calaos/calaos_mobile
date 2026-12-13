@@ -3,6 +3,11 @@
         <file>qml/SharedComponents/calaos.js</file>
         <file>qml/SharedComponents/CalaosItemBase.qml</file>
         <file>qml/SharedComponents/CalaosSlider.qml</file>
+        <file>qml/SharedComponents/ColorTempControl.qml</file>
+        <file>qml/SharedComponents/ColorTempFold.qml</file>
+        <file>qml/SharedComponents/ColorTempSwatch.qml</file>
+        <file>qml/SharedComponents/ColorModeSwitch.qml</file>
+        <file>qml/SharedComponents/ColorTempLogic.js</file>
         <file>qml/SharedComponents/Fonts.qml</file>
         <file>qml/SharedComponents/IOFavAllLights.qml</file>
         <file>qml/SharedComponents/IOLight.qml</file>

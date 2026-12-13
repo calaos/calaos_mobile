@@ -31,6 +31,8 @@ SOURCES += \
 
 OTHER_FILES += \
     tst_itemroom.qml \
+    tst_colortemplogic.qml \
+    tst_colortempcontrol.qml \
     tst_climatelogic.qml \
     tst_timerangelogic.qml \
     tst_timerangeeditor.qml \

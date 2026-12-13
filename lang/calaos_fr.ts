@@ -576,7 +576,7 @@
         <translation>Quitter</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/CameraListView.qml" line="129"/>
+        <location filename="../qml/mobile/CameraListView.qml" line="126"/>
         <source>Camera</source>
         <translation>Caméra</translation>
     </message>
@@ -965,9 +965,22 @@
     </message>
 </context>
 <context>
+    <name>ColorModeSwitch</name>
+    <message>
+        <location filename="../qml/SharedComponents/ColorModeSwitch.qml" line="20"/>
+        <source>Color</source>
+        <translation>Couleur</translation>
+    </message>
+    <message>
+        <location filename="../qml/SharedComponents/ColorModeSwitch.qml" line="20"/>
+        <source>White</source>
+        <translation>Blanc</translation>
+    </message>
+</context>
+<context>
     <name>ColorPickerRGBView</name>
     <message>
-        <location filename="../qml/mobile/ColorPickerRGBView.qml" line="134"/>
+        <location filename="../qml/mobile/ColorPickerRGBView.qml" line="157"/>
         <source>Set color</source>
         <translation>Définir la couleur</translation>
     </message>
@@ -975,9 +988,60 @@
 <context>
     <name>ColorPickerView</name>
     <message>
-        <location filename="../qml/mobile/ColorPickerView.qml" line="142"/>
+        <location filename="../qml/mobile/ColorPickerView.qml" line="139"/>
         <source>Set color</source>
         <translation>Définir la couleur</translation>
+    </message>
+</context>
+<context>
+    <name>ColorTempControl</name>
+    <message>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="41"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="142"/>
+        <source>Warm %1 K</source>
+        <translation>Chaud %1 K</translation>
+    </message>
+    <message>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="42"/>
+        <source>Neutral %1 K</source>
+        <translation>Neutre %1 K</translation>
+    </message>
+    <message>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="43"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="148"/>
+        <source>Cold %1 K</source>
+        <translation>Froid %1 K</translation>
+    </message>
+    <message>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="44"/>
+        <source>Min %1 K</source>
+        <translation>Min %1 K</translation>
+    </message>
+    <message>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="45"/>
+        <source>Max %1 K</source>
+        <translation>Max %1 K</translation>
+    </message>
+</context>
+<context>
+    <name>ColorTempFold</name>
+    <message>
+        <location filename="../qml/SharedComponents/ColorTempFold.qml" line="31"/>
+        <source>Color temperature</source>
+        <translation>Température de couleur</translation>
+    </message>
+    <message>
+        <location filename="../qml/SharedComponents/ColorTempFold.qml" line="42"/>
+        <source>Adjust</source>
+        <translation>Régler</translation>
+    </message>
+    <message>
+        <source>Adjust ▴</source>
+        <translation type="vanished">Régler ▴</translation>
+    </message>
+    <message>
+        <source>Adjust ▾</source>
+        <translation type="vanished">Régler ▾</translation>
     </message>
 </context>
 <context>
@@ -2223,7 +2287,7 @@
         <translation>Changer la couleur</translation>
     </message>
     <message>
-        <location filename="../qml/desktop/DialogRGBColorPicker.qml" line="22"/>
+        <location filename="../qml/desktop/DialogRGBColorPicker.qml" line="23"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
@@ -2510,42 +2574,42 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>EventLogView</name>
     <message>
-        <location filename="../qml/mobile/EventLogView.qml" line="85"/>
+        <location filename="../qml/mobile/EventLogView.qml" line="82"/>
         <source>Loading earlier events…</source>
         <translation>Chargement des événements précédents…</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/EventLogView.qml" line="126"/>
+        <location filename="../qml/mobile/EventLogView.qml" line="123"/>
         <source>Loading…</source>
         <translation>Chargement…</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/EventLogView.qml" line="127"/>
+        <location filename="../qml/mobile/EventLogView.qml" line="124"/>
         <source>Could not load the events.</source>
         <translation>Impossible de charger les événements.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/EventLogView.qml" line="128"/>
+        <location filename="../qml/mobile/EventLogView.qml" line="125"/>
         <source>No events in log.&lt;br&gt;Calaos Server &lt;b&gt;v3.1&lt;/b&gt; is required.</source>
         <translation>Aucun événement dans le journal.&lt;br&gt;Calaos Server &lt;b&gt;v3.1&lt;/b&gt; est requis.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/EventLogView.qml" line="137"/>
+        <location filename="../qml/mobile/EventLogView.qml" line="134"/>
         <source>Check the connection to the box.</source>
         <translation>Vérifiez la connexion à la box.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/EventLogView.qml" line="151"/>
+        <location filename="../qml/mobile/EventLogView.qml" line="148"/>
         <source>Retry</source>
         <translation>Réessayer</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/EventLogView.qml" line="229"/>
+        <location filename="../qml/mobile/EventLogView.qml" line="226"/>
         <source>%1 times</source>
         <translation>%1 fois</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/EventLogView.qml" line="162"/>
+        <location filename="../qml/mobile/EventLogView.qml" line="159"/>
         <source>Event log</source>
         <translation>Historique des événements</translation>
     </message>
@@ -2553,12 +2617,12 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>FavoritesAddView</name>
     <message>
-        <location filename="../qml/mobile/FavoritesAddView.qml" line="101"/>
+        <location filename="../qml/mobile/FavoritesAddView.qml" line="98"/>
         <source>Add a favorite</source>
         <translation>Ajouter un favori</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/FavoritesAddView.qml" line="175"/>
+        <location filename="../qml/mobile/FavoritesAddView.qml" line="172"/>
         <source>Item added to favorites</source>
         <translation>Élément ajouté aux favoris</translation>
     </message>
@@ -2566,17 +2630,17 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>FavoritesEditView</name>
     <message>
-        <location filename="../qml/mobile/FavoritesEditView.qml" line="31"/>
+        <location filename="../qml/mobile/FavoritesEditView.qml" line="28"/>
         <source>No favorites yet.&lt;br&gt;Go to &lt;b&gt;Config&lt;/b&gt; to add some.</source>
         <translation>Aucun favori pour l&apos;instant.&lt;br&gt;Allez dans &lt;b&gt;Config&lt;/b&gt; pour en ajouter.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/FavoritesEditView.qml" line="43"/>
+        <location filename="../qml/mobile/FavoritesEditView.qml" line="40"/>
         <source>Edit favorites list</source>
         <translation>Éditer la liste des favoris</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/FavoritesEditView.qml" line="202"/>
+        <location filename="../qml/mobile/FavoritesEditView.qml" line="199"/>
         <source>Item removed from favorites</source>
         <translation>Élément supprimé des favoris</translation>
     </message>
@@ -2584,12 +2648,12 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>FavoritesListView</name>
     <message>
-        <location filename="../qml/mobile/FavoritesListView.qml" line="26"/>
+        <location filename="../qml/mobile/FavoritesListView.qml" line="24"/>
         <source>No favorites yet.&lt;br&gt;Go to &lt;b&gt;Config&lt;/b&gt; to add some.</source>
         <translation>Aucun favori pour l&apos;instant.&lt;br&gt;Allez dans &lt;b&gt;Config&lt;/b&gt; pour en ajouter.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/FavoritesListView.qml" line="39"/>
+        <location filename="../qml/mobile/FavoritesListView.qml" line="37"/>
         <source>Favorites</source>
         <translation>Favoris</translation>
     </message>
@@ -2651,17 +2715,17 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>IOAnalogStyled</name>
     <message>
-        <location filename="../qml/SharedComponents/IOAnalogStyled.qml" line="50"/>
+        <location filename="../qml/SharedComponents/IOAnalogStyled.qml" line="51"/>
         <source>Warning</source>
         <translation>Attention</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/IOAnalogStyled.qml" line="50"/>
+        <location filename="../qml/SharedComponents/IOAnalogStyled.qml" line="51"/>
         <source>The value has not been updated for a long time</source>
         <translation>La valeur n&apos;a pas été mise à jour depuis longtemps</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/IOAnalogStyled.qml" line="50"/>
+        <location filename="../qml/SharedComponents/IOAnalogStyled.qml" line="51"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
@@ -2669,37 +2733,37 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>IOBase</name>
     <message>
-        <location filename="../src/RoomModel.cpp" line="595"/>
+        <location filename="../src/RoomModel.cpp" line="629"/>
         <source>State: Opened.</source>
         <translation>Statut: Ouvert.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="597"/>
+        <location filename="../src/RoomModel.cpp" line="631"/>
         <source>State: %1% Opened.</source>
         <translation>Statut: %1% Ouvert.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="599"/>
+        <location filename="../src/RoomModel.cpp" line="633"/>
         <source>State: %1% Closed.</source>
         <translation>Statut: %1% Fermé.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="602"/>
+        <location filename="../src/RoomModel.cpp" line="636"/>
         <source>State: Closed.</source>
         <translation>Statut: Fermé.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="605"/>
+        <location filename="../src/RoomModel.cpp" line="639"/>
         <source>Action: Stopped.</source>
         <translation>Action: Arrêté.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="607"/>
+        <location filename="../src/RoomModel.cpp" line="641"/>
         <source>Action: Closing...</source>
         <translation>Action: Fermeture...</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="609"/>
+        <location filename="../src/RoomModel.cpp" line="643"/>
         <source>Action: Opening...</source>
         <translation>Action: Ouverture...</translation>
     </message>
@@ -2707,7 +2771,7 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>IOClimate</name>
     <message>
-        <location filename="../qml/SharedComponents/IOClimate.qml" line="34"/>
+        <location filename="../qml/SharedComponents/IOClimate.qml" line="35"/>
         <source>Mode unknown</source>
         <translation>Mode inconnu</translation>
     </message>
@@ -2778,17 +2842,17 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>IOTemp</name>
     <message>
-        <location filename="../qml/SharedComponents/IOTemp.qml" line="52"/>
+        <location filename="../qml/SharedComponents/IOTemp.qml" line="53"/>
         <source>Warning</source>
         <translation>Attention</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/IOTemp.qml" line="52"/>
+        <location filename="../qml/SharedComponents/IOTemp.qml" line="53"/>
         <source>The value has not been updated for a long time</source>
         <translation>La valeur n&apos;a pas été mise à jour depuis longtemps</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/IOTemp.qml" line="52"/>
+        <location filename="../qml/SharedComponents/IOTemp.qml" line="53"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
@@ -2796,17 +2860,17 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>IOVarInt</name>
     <message>
-        <location filename="../qml/SharedComponents/IOVarInt.qml" line="52"/>
+        <location filename="../qml/SharedComponents/IOVarInt.qml" line="53"/>
         <source>Warning</source>
         <translation>Attention</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/IOVarInt.qml" line="52"/>
+        <location filename="../qml/SharedComponents/IOVarInt.qml" line="53"/>
         <source>The value has not been updated for a long time</source>
         <translation>La valeur n&apos;a pas été mise à jour depuis longtemps</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/IOVarInt.qml" line="52"/>
+        <location filename="../qml/SharedComponents/IOVarInt.qml" line="53"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
@@ -2956,17 +3020,17 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>MediaMenuView</name>
     <message>
-        <location filename="../qml/mobile/MediaMenuView.qml" line="18"/>
+        <location filename="../qml/mobile/MediaMenuView.qml" line="15"/>
         <source>Music</source>
         <translation>Musique</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/MediaMenuView.qml" line="24"/>
+        <location filename="../qml/mobile/MediaMenuView.qml" line="21"/>
         <source>Surveillance</source>
         <translation>Surveillance</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/MediaMenuView.qml" line="39"/>
+        <location filename="../qml/mobile/MediaMenuView.qml" line="36"/>
         <source>Media</source>
         <translation>Médias</translation>
     </message>
@@ -3076,7 +3140,7 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>MusicListView</name>
     <message>
-        <location filename="../qml/mobile/MusicListView.qml" line="134"/>
+        <location filename="../qml/mobile/MusicListView.qml" line="131"/>
         <source>Volume:</source>
         <translation>Volume:</translation>
     </message>
@@ -3170,7 +3234,7 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>RoomListView</name>
     <message>
-        <location filename="../qml/mobile/RoomListView.qml" line="143"/>
+        <location filename="../qml/mobile/RoomListView.qml" line="140"/>
         <source>Home</source>
         <translation>Maison</translation>
     </message>
@@ -3179,7 +3243,7 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
     <name>ScenarioView</name>
     <message>
         <location filename="../qml/desktop/ScenarioView.qml" line="9"/>
-        <location filename="../qml/mobile/ScenarioView.qml" line="26"/>
+        <location filename="../qml/mobile/ScenarioView.qml" line="23"/>
         <source>Scenarios</source>
         <translation>Scénarios</translation>
     </message>
@@ -3192,47 +3256,47 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>SensorDetailView</name>
     <message>
-        <location filename="../qml/mobile/SensorDetailView.qml" line="50"/>
+        <location filename="../qml/mobile/SensorDetailView.qml" line="47"/>
         <source>Connected</source>
         <translation>Connecté</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/SensorDetailView.qml" line="59"/>
+        <location filename="../qml/mobile/SensorDetailView.qml" line="56"/>
         <source>Yes</source>
         <translation>Oui</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/SensorDetailView.qml" line="59"/>
+        <location filename="../qml/mobile/SensorDetailView.qml" line="56"/>
         <source>No</source>
         <translation>Non</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/SensorDetailView.qml" line="71"/>
+        <location filename="../qml/mobile/SensorDetailView.qml" line="68"/>
         <source>Battery level</source>
         <translation>Niveau de batterie</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/SensorDetailView.qml" line="92"/>
+        <location filename="../qml/mobile/SensorDetailView.qml" line="89"/>
         <source>Wireless level</source>
         <translation>Niveau du signal</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/SensorDetailView.qml" line="113"/>
+        <location filename="../qml/mobile/SensorDetailView.qml" line="110"/>
         <source>Uptime</source>
         <translation>Temps de fonctionnement</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/SensorDetailView.qml" line="134"/>
+        <location filename="../qml/mobile/SensorDetailView.qml" line="131"/>
         <source>IP Address</source>
         <translation>Adresse IP</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/SensorDetailView.qml" line="155"/>
+        <location filename="../qml/mobile/SensorDetailView.qml" line="152"/>
         <source>Wifi SSID</source>
         <translation>SSID Wifi</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/SensorDetailView.qml" line="175"/>
+        <location filename="../qml/mobile/SensorDetailView.qml" line="172"/>
         <source>Sensor details</source>
         <translation>Détails du capteur</translation>
     </message>
@@ -3522,37 +3586,37 @@ Ajoutez des favoris depuis le menu du navigateur.</translation>
         <translation>Rien à copier : ce jour n’a aucune plage</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="130"/>
+        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="129"/>
         <source>source</source>
         <translation>source</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="132"/>
+        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="131"/>
         <source>%1, source</source>
         <translation>%1, source</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="162"/>
+        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="161"/>
         <source>All</source>
         <translation>Tous</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="169"/>
+        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="168"/>
         <source>Replaces the existing periods of these days</source>
         <translation>Remplace les plages existantes de ces jours</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="184"/>
+        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="183"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="192"/>
+        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="191"/>
         <source>Copy to 1 day</source>
         <translation>Copier sur 1 jour</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="192"/>
+        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="191"/>
         <source>Copy to %1 days</source>
         <translation>Copier sur %1 jours</translation>
     </message>
@@ -3563,12 +3627,12 @@ Ajoutez des favoris depuis le menu du navigateur.</translation>
         <translation>Copier %1 vers</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="148"/>
+        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="147"/>
         <source>Weekdays</source>
         <translation>Jours ouvrés</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="155"/>
+        <location filename="../qml/SharedComponents/TimeRangeCopy.qml" line="154"/>
         <source>Weekend</source>
         <translation>Week-end</translation>
     </message>
@@ -3651,109 +3715,109 @@ Ajoutez des favoris depuis le menu du navigateur.</translation>
 <context>
     <name>TimeRangeEditor</name>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="191"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="199"/>
         <source>Could not read the program, try again</source>
         <translation>Impossible de lire le programme, réessayez</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="73"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="80"/>
         <source>Cooling</source>
         <translation>Clim</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="73"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="80"/>
         <source>Heating</source>
         <translation>Chauffage</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="88"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="95"/>
         <source>Monday</source>
         <translation>Lundi</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="89"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="96"/>
         <source>Tuesday</source>
         <translation>Mardi</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="90"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="97"/>
         <source>Wednesday</source>
         <translation>Mercredi</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="91"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="98"/>
         <source>Thursday</source>
         <translation>Jeudi</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="92"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="99"/>
         <source>Friday</source>
         <translation>Vendredi</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="93"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="100"/>
         <source>Saturday</source>
         <translation>Samedi</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="94"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="101"/>
         <source>Sunday</source>
         <translation>Dimanche</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="100"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="107"/>
         <source>Mon</source>
         <comment>Monday, short</comment>
         <translation>Lun</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="101"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="108"/>
         <source>Tue</source>
         <comment>Tuesday, short</comment>
         <translation>Mar</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="102"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="109"/>
         <source>Wed</source>
         <comment>Wednesday, short</comment>
         <translation>Mer</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="103"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="110"/>
         <source>Thu</source>
         <comment>Thursday, short</comment>
         <translation>Jeu</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="104"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="111"/>
         <source>Fri</source>
         <comment>Friday, short</comment>
         <translation>Ven</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="105"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="112"/>
         <source>Sat</source>
         <comment>Saturday, short</comment>
         <translation>Sam</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="106"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="113"/>
         <source>Sun</source>
         <comment>Sunday, short</comment>
         <translation>Dim</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="115"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="122"/>
         <source>no period</source>
         <translation>aucune plage</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="115"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="122"/>
         <source>1 period</source>
         <translation>1 plage</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="115"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="122"/>
         <source>%1 periods</source>
         <translation>%1 plages</translation>
     </message>
@@ -3763,73 +3827,73 @@ Ajoutez des favoris depuis le menu du navigateur.</translation>
         <translation>Cette semaine utilise déjà %1 températures différentes. Choisissez l&apos;une d&apos;elles :</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="222"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="253"/>
         <source>Incomplete save: not saved, try again</source>
         <translation>Enregistrement incomplet : non enregistré, réessayer</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="475"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="512"/>
         <source>Incomplete copy: not saved, try again</source>
         <translation>Copie incomplète : non enregistré, réessayer</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="217"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="226"/>
         <source>Not saved, try again</source>
         <translation>Non enregistré, réessayer</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="469"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="506"/>
         <source>Nothing to copy: this day has no period</source>
         <translation>Rien à copier : ce jour n’a aucune plage</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="504"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="541"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="506"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="543"/>
         <source>Schedule</source>
         <translation>Programme</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="586"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="626"/>
         <source>Copy to…</source>
         <translation>Copier vers…</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="508"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="545"/>
         <source>Period</source>
         <translation>Plage</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="508"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="545"/>
         <source>New period</source>
         <translation>Nouvelle plage</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="638"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="678"/>
         <source>Offline: the schedule is read-only</source>
         <translation>Hors ligne : le programme est en lecture seule</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="672"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="712"/>
         <source>Retry</source>
         <translation>Réessayer</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="214"/>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="443"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="223"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="482"/>
         <source>The end must follow the start</source>
         <translation>La fin doit suivre le début</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="216"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="225"/>
         <source>This account cannot change the program</source>
         <translation>Ce compte ne peut pas modifier le programme</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="505"/>
+        <location filename="../qml/SharedComponents/TimeRangeEditor.qml" line="542"/>
         <source>Week</source>
         <translation>Semaine</translation>
     </message>
@@ -3837,82 +3901,82 @@ Ajoutez des favoris depuis le menu du navigateur.</translation>
 <context>
     <name>TimeRangePeriod</name>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="203"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="205"/>
         <source>Start</source>
         <translation>Début</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="207"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="209"/>
         <source>Start earlier</source>
         <translation>Commencer plus tôt</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="208"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="210"/>
         <source>Start later</source>
         <translation>Commencer plus tard</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="215"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="217"/>
         <source>End</source>
         <translation>Fin</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="217"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="219"/>
         <source>+1 day</source>
         <translation>+1 jour</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="220"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="222"/>
         <source>End earlier</source>
         <translation>Finir plus tôt</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="221"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="223"/>
         <source>End later</source>
         <translation>Finir plus tard</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="228"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="230"/>
         <source>Temperature</source>
         <translation>Température</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="232"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="234"/>
         <source>Lower the temperature</source>
         <translation>Baisser la température</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="233"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="235"/>
         <source>Raise the temperature</source>
         <translation>Monter la température</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="241"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="243"/>
         <source>This period crosses midnight. It will be saved as two periods: %1 and %2.</source>
         <translation>Cette plage passe minuit. Elle sera enregistrée en deux plages : %1 et %2.</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="254"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="256"/>
         <source>Overlaps “%1” (%2).</source>
         <translation>Chevauche « %1 » (%2).</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="256"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="258"/>
         <source>Between %1 and %2, this period (%3) applies: it takes priority.</source>
         <translation>Entre %1 et %2, cette plage (%3) s’applique : elle passe avant.</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="258"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="260"/>
         <source>Between %1 and %2, that period (%3) applies: it takes priority.</source>
         <translation>Entre %1 et %2, l’autre plage (%3) s’applique : elle passe avant.</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="261"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="263"/>
         <source>Level %1 comes before level %2.</source>
         <translation>Le niveau %1 passe avant le niveau %2.</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="264"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="266"/>
         <source>Swap</source>
         <translation>Inverser</translation>
     </message>
@@ -3922,28 +3986,28 @@ Ajoutez des favoris depuis le menu du navigateur.</translation>
         <translation>Régler sur %1</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="289"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="311"/>
         <source>Delete the period %1?</source>
         <translation>Supprimer la plage %1 ?</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="306"/>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="325"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="328"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="347"/>
         <source>Delete</source>
         <translation>Supprimer</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="317"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="339"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="335"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="357"/>
         <source>Apply</source>
         <translation>Appliquer</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="335"/>
+        <location filename="../qml/SharedComponents/TimeRangePeriod.qml" line="357"/>
         <source>Save</source>
         <translation>Enregistrer</translation>
     </message>
@@ -3981,7 +4045,7 @@ Ajoutez des favoris depuis le menu du navigateur.</translation>
         <translation>Ce climat n’a pas de programme.</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/TimeRangeWeek.qml" line="182"/>
+        <location filename="../qml/SharedComponents/TimeRangeWeek.qml" line="184"/>
         <source>No period: tap to add</source>
         <translation>Aucune plage : touchez pour ajouter</translation>
     </message>
@@ -4293,119 +4357,119 @@ Ajoutez des favoris depuis le menu du navigateur.</translation>
 <context>
     <name>UpdatesView</name>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="159"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="156"/>
         <source>Checking the box…</source>
         <translation>Vérification de la box…</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="172"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="169"/>
         <source>Updates need an https connection to the box</source>
         <translation>Les mises à jour demandent une connexion https à la box</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="173"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="170"/>
         <source>Updates need a WebSocket connection to the box</source>
         <translation>Les mises à jour demandent une connexion WebSocket à la box</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="174"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="171"/>
         <source>Set the admin password from the web app first</source>
         <translation>Définissez d’abord le mot de passe admin depuis la webapp</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="175"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="172"/>
         <source>Administration unavailable</source>
         <translation>Administration indisponible</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="176"/>
-        <location filename="../qml/mobile/UpdatesView.qml" line="387"/>
-        <location filename="../qml/mobile/UpdatesView.qml" line="413"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="173"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="384"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="410"/>
         <source>Restart the box</source>
         <translation>Redémarrer la box</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="177"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="174"/>
         <source>Administration is being activated</source>
         <translation>Activation de l’administration en cours</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="178"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="175"/>
         <source>The box is not answering</source>
         <translation>La box ne répond pas</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="179"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="176"/>
         <source>calaos-server is too old</source>
         <translation>calaos-server est trop ancien</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="183"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="180"/>
         <source>Administration only works over a secure connection. Log in again with the box address alone or one that starts with https://, not http://…:5454.</source>
         <translation>L’administration ne fonctionne que sur une connexion sécurisée. Reconnectez-vous avec l’adresse de la box seule ou une adresse qui commence par https://, pas http://…:5454.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="186"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="183"/>
         <source>The app is connected to the box through its HTTP fallback, which cannot carry administration. Log in again to retry the WebSocket connection.</source>
         <translation>L’application est connectée à la box par son repli HTTP, qui ne peut pas transporter l’administration. Reconnectez-vous pour retenter la connexion WebSocket.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="189"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="186"/>
         <source>No admin password is set on this box yet. Open the Calaos web app on a computer, choose the admin password in its Administration page, then come back here.</source>
         <translation>Aucun mot de passe admin n’est encore défini sur cette box. Ouvrez la webapp Calaos sur un ordinateur, choisissez le mot de passe admin dans sa page Administration, puis revenez ici.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="193"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="190"/>
         <source>Administration from the app is only available on Calaos OS. Trying again automatically.</source>
         <translation>L’administration depuis l’application n’est disponible que sur Calaos OS. Nouvel essai automatique.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="197"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="194"/>
         <source>Activation is taking too long. Unplug the box and plug it back in, or reboot it over SSH.</source>
         <translation>L’activation prend trop de temps. Débranchez la box puis rebranchez-la, ou redémarrez-la en SSH.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="199"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="196"/>
         <source>The box is finishing its update. This usually takes a minute; trying again automatically.</source>
         <translation>La box termine sa mise à jour. Cela prend généralement une minute ; nouvel essai automatique.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="202"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="199"/>
         <source>Trying again automatically.</source>
         <translation>Nouvel essai automatique.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="204"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="201"/>
         <source>This box cannot be administered from the app yet. Update it once with its usual update (the button on the touch screen, or calaos-os upgrade); after that, updates run from here.</source>
         <translation>Cette box ne peut pas encore être administrée depuis l’application. Mettez-la à jour une fois avec l’outil habituel (le bouton de l’écran tactile, ou calaos-os upgrade) ; ensuite, les mises à jour se feront d’ici.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="211"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="208"/>
         <source>Change the box address</source>
         <translation>Changer l’adresse de la box</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="217"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="214"/>
         <source>Log in again</source>
         <translation>Se reconnecter</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="224"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="221"/>
         <source>Try again</source>
         <translation>Réessayer</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="236"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="233"/>
         <source>Updates · %1</source>
         <translation>Mises à jour · %1</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="237"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="234"/>
         <source>Updates</source>
         <translation>Mises à jour</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/mobile/UpdatesView.qml" line="246"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="243"/>
         <source>%n update(s) available</source>
         <translation>
             <numerusform>%n mise à jour disponible</numerusform>
@@ -4413,97 +4477,97 @@ Ajoutez des favoris depuis le menu du navigateur.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="247"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="244"/>
         <source>Updating… %1 %</source>
         <translation>Mise à jour… %1 %</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="248"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="245"/>
         <source>Your box is up to date</source>
         <translation>Votre box est à jour</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="249"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="246"/>
         <source>Update finished</source>
         <translation>Mise à jour terminée</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="250"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="247"/>
         <source>Update finished, restart the box</source>
         <translation>Mise à jour terminée, redémarrez la box</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="251"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="248"/>
         <source>The update failed</source>
         <translation>La mise à jour a échoué</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="252"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="249"/>
         <source>Updates not checked yet</source>
         <translation>Mises à jour pas encore vérifiées</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="256"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="253"/>
         <source>Installing takes a few minutes. The box stays usable; the app may lose the connection for a moment and comes back on its own.</source>
         <translation>L’installation prend quelques minutes. La box reste utilisable ; l’application peut perdre la connexion un instant et revient d’elle-même.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="259"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="256"/>
         <source>An update started from elsewhere is running.</source>
         <translation>Une mise à jour lancée ailleurs est en cours.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="260"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="257"/>
         <source>Keep the box powered. The app may lose the connection for a moment while calaos-server restarts; it comes back on its own.</source>
         <translation>Laissez la box allumée. L’application peut perdre la connexion un instant pendant le redémarrage de calaos-server ; elle revient d’elle-même.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="262"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="259"/>
         <source>Nothing to install.</source>
         <translation>Rien à installer.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="263"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="260"/>
         <source>Everything installed. The box is ready.</source>
         <translation>Tout est installé. La box est prête.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="265"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="262"/>
         <source>Some of what was installed only takes effect after a restart.</source>
         <translation>Une partie de ce qui a été installé ne prend effet qu’après un redémarrage.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="267"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="264"/>
         <source>Checking contacts the Calaos servers and can take up to a minute.</source>
         <translation>La vérification contacte les serveurs Calaos et peut prendre jusqu’à une minute.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="277"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="274"/>
         <source>%1 (%2 of %3)</source>
         <translation>%1 (%2 sur %3)</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="279"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="276"/>
         <source>Package %1 of %2</source>
         <translation>Paquet %1 sur %2</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="332"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="329"/>
         <source>%1 → %2</source>
         <translation>%1 → %2</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="354"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="351"/>
         <source>Linux kernel</source>
         <translation>Noyau Linux</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="354"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="351"/>
         <source>System packages</source>
         <translation>Paquets système</translation>
     </message>
     <message numerus="yes">
-        <location filename="../qml/mobile/UpdatesView.qml" line="359"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="356"/>
         <source>%n package(s)</source>
         <translation>
             <numerusform>%n paquet</numerusform>
@@ -4511,109 +4575,109 @@ Ajoutez des favoris depuis le menu du navigateur.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="374"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="371"/>
         <source>Restarting the box… the app reconnects on its own.</source>
         <translation>Redémarrage de la box… l’application se reconnecte d’elle-même.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="394"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="391"/>
         <source>Starting…</source>
         <translation>Démarrage…</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="395"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="392"/>
         <source>Update all</source>
         <translation>Tout mettre à jour</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="401"/>
-        <location filename="../qml/mobile/UpdatesView.qml" line="487"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="398"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="484"/>
         <source>Checking…</source>
         <translation>Vérification…</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="402"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="399"/>
         <source>Check for updates</source>
         <translation>Vérifier les mises à jour</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="412"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="409"/>
         <source>Box</source>
         <translation>Box</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="414"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="411"/>
         <source>Takes about a minute. Your lights and shutters keep their state.</source>
         <translation>Environ une minute. Vos lumières et volets gardent leur état.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="418"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="415"/>
         <source>Reboot</source>
         <translation>Redémarrer</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="428"/>
-        <location filename="../qml/mobile/UpdatesView.qml" line="445"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="425"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="442"/>
         <source>Admin password</source>
         <translation>Mot de passe administrateur</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="430"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="427"/>
         <source>Updates and restarts are protected by the admin password. It is not the one you sign in with.</source>
         <translation>Les mises à jour et les redémarrages sont protégés par le mot de passe admin. Ce n’est pas celui de la connexion.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="436"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="433"/>
         <source>The admin password was just changed. Enter the new one.</source>
         <translation>Le mot de passe admin vient d’être changé. Saisissez le nouveau.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="460"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="457"/>
         <source>Unlock with %1 next time</source>
         <translation>Déverrouiller avec %1 la prochaine fois</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="461"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="458"/>
         <source>Unlock with fingerprint next time</source>
         <translation>Déverrouiller avec l&apos;empreinte la prochaine fois</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="470"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="467"/>
         <source>The admin password then stays on this phone, protected by %1.</source>
         <translation>Le mot de passe admin reste alors sur ce téléphone, protégé par %1.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="472"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="469"/>
         <source>The admin password then stays on this phone, protected by your fingerprint.</source>
         <translation>Le mot de passe admin reste alors sur ce téléphone, protégé par votre empreinte.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="487"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="484"/>
         <source>Unlock</source>
         <translation>Déverrouiller</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="503"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="500"/>
         <source>Box updates</source>
         <translation>Mises à jour de la box</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="511"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="508"/>
         <source>Restart the box?</source>
         <translation>Redémarrer la box ?</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="521"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="518"/>
         <source>The app reconnects on its own once the box is back.</source>
         <translation>L’application se reconnecte d’elle-même quand la box est revenue.</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="529"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="526"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/UpdatesView.qml" line="535"/>
+        <location filename="../qml/mobile/UpdatesView.qml" line="532"/>
         <source>Restart</source>
         <translation>Redémarrer</translation>
     </message>
@@ -4777,12 +4841,12 @@ Ajoutez des favoris depuis le menu du navigateur.</translation>
         <translation>Changer le texte pour &apos;%1&apos;</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/main.qml" line="513"/>
+        <location filename="../qml/mobile/main.qml" line="510"/>
         <source>Change value</source>
         <translation>Changer la valeur</translation>
     </message>
     <message>
-        <location filename="../qml/mobile/main.qml" line="514"/>
+        <location filename="../qml/mobile/main.qml" line="511"/>
         <source>Enter new value</source>
         <translation>Entrez une nouvelle valeur</translation>
     </message>

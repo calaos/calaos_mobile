@@ -437,6 +437,57 @@ private slots:
         QCOMPARE(model.getItemModel(0), static_cast<QObject *>(io));
         QCOMPARE(model.getItemModel(42), nullptr);
     }
+
+    void colorTempAbsentMeansNoControl()
+    {
+        QScopedPointer<IOBase> io(makeVarString(IOBase::IOOutput));
+
+        QVERIFY(!io->getHasColorTemp());
+        QCOMPARE(io->getColorTemp(), 0);
+    }
+
+    void colorTempKeysAreParsedAndUpdated()
+    {
+        IOBase *raw = new IOBase(nullptr, con, IOBase::IOOutput);
+        QScopedPointer<IOBase> io(raw);
+        QVariantMap data;
+        data["id"] = QStringLiteral("light_1");
+        data["name"] = QStringLiteral("Lampe");
+        data["gui_type"] = QStringLiteral("light_rgb");
+        data["hits"] = QStringLiteral("0");
+        data["io_style"] = QString();
+        data["unit"] = QString();
+        data["rw"] = QStringLiteral("true");
+        data["value_warning"] = QStringLiteral("false");
+        data["color_temp_min"] = QStringLiteral("2200");
+        data["color_temp_max"] = QStringLiteral("6500");
+        data["color_mode"] = QStringLiteral("color");
+        io->load(data);
+
+        QVERIFY(io->getHasColorTemp());
+        QCOMPARE(io->getColorTempMin(), 2200);
+        QCOMPARE(io->getColorTempMax(), 6500);
+        QCOMPARE(io->getColorTemp(), 0);
+
+        QSignalSpy spy(io.data(), &IOBase::colorTempChange);
+        QMetaObject::invokeMethod(io.data(), "outputChanged", Q_ARG(QString, QStringLiteral("light_1")), Q_ARG(QString, QStringLiteral("color_temp")), Q_ARG(QString, QStringLiteral("3200")));
+        QMetaObject::invokeMethod(io.data(), "outputChanged", Q_ARG(QString, QStringLiteral("light_1")), Q_ARG(QString, QStringLiteral("color_mode")), Q_ARG(QString, QStringLiteral("temp")));
+        QCOMPARE(io->getColorTemp(), 3200);
+        QCOMPARE(io->getColorMode(), QStringLiteral("temp"));
+        QCOMPARE(spy.count(), 2);
+    }
+
+    void sendColorTempSendsSetCt()
+    {
+        QScopedPointer<IOBase> io(makeVarString(IOBase::IOOutput));
+
+        io->sendColorTemp(3200);
+
+        QCOMPARE(con->sent.size(), 1);
+        QCOMPARE(con->sent.at(0).value, QStringLiteral("set_ct 3200"));
+        QCOMPARE(con->sent.at(0).type, QStringLiteral("output"));
+        QCOMPARE(con->sent.at(0).action, QStringLiteral("set_state"));
+    }
 };
 
 QTEST_MAIN(TstIOBase)

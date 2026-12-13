@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import "."
 
 ItemBase {
+    id: rgbItem
     property variant modelData
 
     height: colorLayout.implicitHeight +
@@ -105,7 +106,14 @@ ItemBase {
                         fill: parent
                         margins: Units.dp(4)
                     }
+                    visible: !modelData.hasColorTemp
                     color: modelData.rgbColor
+                }
+
+                ColorTempSwatch {
+                    visible: modelData.hasColorTemp
+                    anchors.centerIn: parent
+                    modelData: rgbItem.modelData
                 }
             }
 

@@ -211,7 +211,8 @@ TestCase {
     function test_shotsDimmer() {
         if (shotsDir === "")
             skip("no COLORTEMP_SHOTS_DIR")
-        var f = frameOf(dimmerComponent, { modelData: ct("sd", "light_dimmer", 2703, "temp") })
+        var f = frameOf(dimmerComponent, { modelData: lamp("sd", "light_dimmer",
+            { state: "80", color_temp_min: "2200", color_temp_max: "6500", color_mode: "temp", color_temp: "2703" }) })
         shot(f, "dimmer-folded.png")
         var fold = null
         for (var i = 0; i < f.item.children.length; i++)
@@ -225,7 +226,7 @@ TestCase {
         shot(frameOf(dimmerComponent, { modelData: lamp("sp", "light_dimmer", {}) }), "dimmer-without-ct.png")
 
         var off = frameOf(dimmerComponent, { modelData: lamp("so", "light_dimmer",
-            { state: "false", color_temp_min: "2200", color_temp_max: "6500", color_mode: "temp", color_temp: "2703" }) })
+            { state: "0", color_temp_min: "2200", color_temp_max: "6500", color_mode: "temp", color_temp: "2703" }) })
         for (var j = 0; j < off.item.children.length; j++)
             if (off.item.children[j].unfolded !== undefined)
                 off.item.children[j].unfolded = true

@@ -32,7 +32,8 @@ function clampKelvin(k, min, max) {
 
 //Presets offered for [min, max]. A preset outside the bounds is replaced by
 //the bound it fell off (kind "min" or "max"); two presets falling off the same
-//side give a single chip. Each chip: { kind, kelvin }.
+//side give a single chip. A bound at the kelvin of an in-range preset gives
+//only the preset chip. Each chip: { kind, kelvin }.
 function chips(min, max) {
     var presets = [
         { kind: "warm", kelvin: WARM },
@@ -54,7 +55,13 @@ function chips(min, max) {
             out.push(p)
         }
     }
-    return out
+    return out.filter(function (c) {
+        if (c.kind !== "min" && c.kind !== "max")
+            return true
+        return !out.some(function (o) {
+            return o.kind !== "min" && o.kind !== "max" && o.kelvin === c.kelvin
+        })
+    })
 }
 
 //A chip is on within 1 % of its temperature: a mired light echoes 2700 K as

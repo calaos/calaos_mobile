@@ -33,6 +33,21 @@ TestCase {
         compare(kinds(2200, 3500).join(","), "warm:2700,max:3500")
     }
 
+    //A bound at the kelvin of an in-range preset gives only the preset chip
+    function test_chipsBoundEqualToPresetIsDropped() {
+        compare(kinds(2000, 2700).join(","), "warm:2700")
+        compare(kinds(4000, 6500).join(","), "neutral:4000,cold:6500")
+        compare(kinds(2700, 6500).join(","), "warm:2700,neutral:4000,cold:6500")
+        compare(kinds(2200, 4000).join(","), "warm:2700,neutral:4000")
+    }
+
+    function test_chipsBoundEqualToPresetLightsOneChip() {
+        var lo = Logic.chips(2000, 2700)
+        compare(lo.filter(function (c) { return Logic.chipActive(c, 2700) }).length, 1)
+        var hi = Logic.chips(4000, 6500)
+        compare(hi.filter(function (c) { return Logic.chipActive(c, 4000) }).length, 1)
+    }
+
     function test_chipActive() {
         var c = Logic.chips(2200, 6500)
         verify(Logic.chipActive(c[0], 2700))

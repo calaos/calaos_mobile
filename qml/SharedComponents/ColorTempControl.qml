@@ -14,6 +14,8 @@ Item {
     readonly property int maxK: modelData ? modelData.colorTempMax : 0
     readonly property int currentK: modelData ? modelData.colorTemp : 0
     readonly property bool known: currentK > 0
+    //what set_ct will carry on release while the handle is held
+    readonly property int shownK: slider.pressed ? Logic.clampKelvin(slider.value, minK, maxK) : currentK
 
     implicitHeight: col.implicitHeight
     height: implicitHeight
@@ -78,7 +80,7 @@ Item {
                 }
 
                 handle: Rectangle {
-                    visible: root.known
+                    visible: root.known || slider.pressed
                     width: Units.dp(20); height: Units.dp(20)
                     radius: width / 2
                     color: Logic.swatchColor(slider.value)
@@ -89,7 +91,7 @@ Item {
             }
 
             Rectangle {
-                visible: !root.known
+                visible: !root.known && !slider.pressed
                 Layout.preferredWidth: Units.dp(56)
                 Layout.preferredHeight: Units.dp(14)
                 radius: Units.dp(4)
@@ -97,8 +99,8 @@ Item {
             }
 
             Text {
-                visible: root.known
-                text: Logic.valueText(root.currentK)
+                visible: root.known || slider.pressed
+                text: Logic.valueText(root.shownK)
                 color: "#ffffff"
                 font { family: calaosFont.fontFamily; pointSize: 11 }
                 Layout.minimumWidth: Units.dp(56)
@@ -140,7 +142,7 @@ Item {
                     height: Units.dp(44)
                     width: chipRow.implicitWidth + Units.dp(28)
                     radius: Units.dp(999)
-                    color: on ? Theme.colorAlpha(Theme.blueColor, 0.2) : "transparent"
+                    color: "transparent"
                     border {
                         width: Units.dp(1)
                         color: on ? Theme.blueColor : Theme.borderColor
@@ -160,15 +162,18 @@ Item {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: root.chipText(chip.modelData)
-                            color: chip.on ? "#ffffff" : Theme.mutedColor
+                            color: chip.on ? Theme.blueColor : Theme.mutedColor
                             font { family: calaosFont.fontFamily; pointSize: 11 }
                         }
                     }
 
                     MouseArea {
                         anchors.fill: parent
-                        onClicked: root.modelData.sendColorTemp(
-                                       Logic.clampKelvin(chip.modelData.kelvin, root.minK, root.maxK))
+                        onClicked: {
+                            if (root.modelData)
+                                root.modelData.sendColorTemp(
+                                    Logic.clampKelvin(chip.modelData.kelvin, root.minK, root.maxK))
+                        }
                     }
                 }
             }

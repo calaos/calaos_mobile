@@ -18,7 +18,7 @@ RowLayout {
         Layout.preferredHeight: Units.dp(28)
         radius: root.white ? Units.dp(6) : width / 2
         color: root.white ? Logic.swatchColor(root.modelData.colorTemp) : root.modelData.rgbColor
-        border { width: Units.dp(2); color: Theme.borderColor }
+        border { width: Units.dp(2); color: "#ffffff" }
     }
 
     Text {

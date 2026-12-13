@@ -36,7 +36,30 @@ TestCase {
     function test_chipActive() {
         var c = Logic.chips(2200, 6500)
         verify(Logic.chipActive(c[0], 2700))
-        verify(!Logic.chipActive(c[0], 2701))
+        verify(!Logic.chipActive(c[0], 2650))
+        verify(!Logic.chipActive(c[0], 0))
+    }
+
+    //Mired round trip: 2700 K is echoed as 2703 K and 6500 K as 6494 K
+    function test_chipActiveToleratesTheMiredEcho() {
+        var c = Logic.chips(2200, 6500)
+        verify(Logic.chipActive(c[0], 2703))
+        verify(Logic.chipActive(c[2], 6494))
+        verify(!Logic.chipActive(c[1], 2703))
+        verify(!Logic.chipActive(c[2], 6400))
+    }
+
+    function test_chipActiveOnBoundChips() {
+        var c = Logic.chips(3000, 5000)
+        verify(Logic.chipActive(c[0], 3030))
+        verify(!Logic.chipActive(c[0], 3031))
+        verify(Logic.chipActive(c[2], 4960))
+        verify(!Logic.chipActive(c[2], 4949))
+        //4500-6500: Min then Cold, no Warm and no Neutral
+        c = Logic.chips(4500, 6500)
+        compare(c.map(function (x) { return x.kind }).join(","), "min,cold")
+        verify(Logic.chipActive(c[0], 4540))
+        verify(!Logic.chipActive(c[1], 4540))
     }
 
     function test_whiteTarget() {

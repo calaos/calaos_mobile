@@ -474,12 +474,9 @@ void IOBase::sendIntValue(double value)
             "set_state");
 }
 
-void IOBase::sendColorTemp(int kelvin)
+int IOBase::sendColorTemp(int kelvin)
 {
-    connection->sendCommand(ioData[JsonKeys::Id].toString(),
-            QString("set_ct %1").arg(kelvin),
-            ioType == IOOutput?"output":"input",
-            "set_state");
+    return sendStringValue(QString("set_ct %1").arg(kelvin));
 }
 
 int IOBase::getColorTempMin() const

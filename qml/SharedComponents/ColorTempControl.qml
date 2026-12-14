@@ -13,11 +13,18 @@ Item {
     property color textColor: Theme.whiteColor
     //kelvin released and not yet echoed, 0 when none
     property int pendingK: 0
+    //seq of the set_ct that started the hold
+    property int pendingSeq: 0
 
     readonly property int minK: modelData ? modelData.colorTempMin : 0
     readonly property int maxK: modelData ? modelData.colorTempMax : 0
     readonly property int currentK: modelData ? modelData.colorTemp : 0
     readonly property bool known: currentK > 0
+    //a released value is shown even when the server value is unknown
+    readonly property bool shown: known || pendingK > 0 || slider.pressed
+    readonly property var chipList: Logic.chips(minK, maxK)
+    readonly property int activeIdx: Logic.activeChip(chipList, currentK)
+    readonly property color secondaryColor: Theme.colorAlpha(textColor, 0.6)
     //what set_ct will carry on release while the handle is held
     readonly property int shownK: slider.pressed ? Logic.clampKelvin(slider.value, minK, maxK)
                                                   : (pendingK > 0 ? pendingK : currentK)
@@ -25,6 +32,18 @@ Item {
     onCurrentKChanged: {
         if (pendingK > 0 && Logic.near(currentK, pendingK))
             pendingK = 0
+    }
+
+    //A refused set_ct brings the handle back at once instead of after 4 s
+    Connections {
+        target: root.modelData ?? null
+        ignoreUnknownSignals: true
+        function onCommandAnswered(seq, ok) {
+            if (!ok && root.pendingK > 0 && seq === root.pendingSeq) {
+                root.pendingK = 0
+                pendingTimer.stop()
+            }
+        }
     }
 
     Timer {
@@ -63,7 +82,7 @@ Item {
                 from: root.minK
                 to: root.maxK
                 stepSize: 1
-                opacity: root.known ? 1 : 0.5
+                opacity: root.shown ? 1 : 0.5
 
                 Binding {
                     target: slider
@@ -78,8 +97,9 @@ Item {
                         pendingTimer.stop()
                     } else if (root.modelData) {
                         var k = Logic.clampKelvin(value, root.minK, root.maxK)
-                        root.modelData.sendColorTemp(k)
+                        var seq = root.modelData.sendColorTemp(k)
                         if (!Logic.near(root.currentK, k)) {
+                            root.pendingSeq = seq
                             root.pendingK = k
                             pendingTimer.restart()
                         }
@@ -105,7 +125,7 @@ Item {
                 }
 
                 handle: Rectangle {
-                    visible: root.known || slider.pressed
+                    visible: root.shown
                     width: Units.dp(20); height: Units.dp(20)
                     radius: width / 2
                     color: Logic.swatchColor(slider.value)
@@ -116,7 +136,7 @@ Item {
             }
 
             Rectangle {
-                visible: !root.known && !slider.pressed
+                visible: !root.shown
                 Layout.preferredWidth: Units.dp(56)
                 Layout.preferredHeight: Units.dp(14)
                 radius: Units.dp(4)
@@ -124,10 +144,10 @@ Item {
             }
 
             Text {
-                visible: root.known || slider.pressed
+                visible: root.shown
                 text: Logic.valueText(root.shownK)
                 color: root.textColor
-                font { family: calaosFont.fontFamily; pointSize: 11 }
+                font { family: calaosFont.fontFamily; pixelSize: Units.dp(14) }
                 Layout.minimumWidth: Units.dp(56)
                 horizontalAlignment: Text.AlignRight
             }
@@ -139,14 +159,14 @@ Item {
             Layout.rightMargin: Units.dp(4)
 
             Text {
-                text: qsTr("Warm %1 K").arg(root.minK)
-                color: Theme.mutedColor
+                text: qsTr("Warm %1").arg(root.minK)
+                color: root.secondaryColor
                 font { family: calaosFont.fontFamily; pixelSize: Units.dp(11) }
             }
             Item { Layout.fillWidth: true }
             Text {
-                text: qsTr("Cold %1 K").arg(root.maxK)
-                color: Theme.mutedColor
+                text: qsTr("Cold %1").arg(root.maxK)
+                color: root.secondaryColor
                 font { family: calaosFont.fontFamily; pixelSize: Units.dp(11) }
             }
         }
@@ -157,12 +177,13 @@ Item {
             spacing: Units.dp(8)
 
             Repeater {
-                model: Logic.chips(root.minK, root.maxK)
+                model: root.chipList
 
                 delegate: Rectangle {
                     id: chip
                     required property var modelData
-                    readonly property bool on: Logic.chipActive(modelData, root.currentK)
+                    required property int index
+                    readonly property bool on: index === root.activeIdx
 
                     height: Units.dp(44)
                     width: chipRow.implicitWidth + Units.dp(28)
@@ -187,8 +208,8 @@ Item {
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: root.chipText(chip.modelData)
-                            color: chip.on ? Theme.blueColor : Theme.mutedColor
-                            font { family: calaosFont.fontFamily; pointSize: 11 }
+                            color: chip.on ? Theme.blueColor : root.secondaryColor
+                            font { family: calaosFont.fontFamily; pixelSize: Units.dp(14) }
                         }
                     }
 

@@ -70,6 +70,23 @@ function chipActive(chip, value) {
     return near(value, chip.kelvin)
 }
 
+//Index of the single chip to light: the closest one within its 1 %, else -1.
+//Chips whose bounds are less than 1 % apart would otherwise both light.
+function activeChip(chips, value) {
+    var best = -1
+    var bestDist = Infinity
+    for (var i = 0; i < chips.length; ++i) {
+        if (!chipActive(chips[i], value))
+            continue
+        var d = Math.abs(value - chips[i].kelvin)
+        if (d < bestDist) {
+            best = i
+            bestDist = d
+        }
+    }
+    return best
+}
+
 //Same 1 % tolerance, to match a server echo against the value just sent
 function near(value, target) {
     return value > 0 && Math.abs(value - target) <= target * 0.01

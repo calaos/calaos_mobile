@@ -9,6 +9,7 @@ RowLayout {
     id: root
 
     property variant modelData
+    property color textColor: Theme.whiteColor
     readonly property bool white: modelData && modelData.hasColorTemp && modelData.colorMode === "temp"
 
     spacing: Units.dp(8)
@@ -18,13 +19,13 @@ RowLayout {
         Layout.preferredHeight: Units.dp(28)
         radius: root.white ? Units.dp(6) : width / 2
         color: root.white ? Logic.swatchColor(root.modelData.colorTemp) : root.modelData.rgbColor
-        border { width: Units.dp(2); color: Theme.whiteColor }
+        border { width: Units.dp(2); color: root.textColor }
     }
 
     Text {
         visible: root.white
         text: Logic.valueText(root.modelData ? root.modelData.colorTemp : 0)
-        color: Theme.mutedColor
-        font { family: calaosFont.fontFamily; pointSize: 11 }
+        color: Theme.colorAlpha(root.textColor, 0.6)
+        font { family: calaosFont.fontFamily; pixelSize: Units.dp(14) }
     }
 }

@@ -996,29 +996,37 @@
 <context>
     <name>ColorTempControl</name>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="41"/>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="142"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="60"/>
         <source>Warm %1 K</source>
         <translation>Warm %1 K</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="42"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="61"/>
         <source>Neutral %1 K</source>
         <translation>Neutral %1 K</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="43"/>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="148"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="62"/>
         <source>Cold %1 K</source>
         <translation>Kalt %1 K</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="44"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="162"/>
+        <source>Warm %1</source>
+        <translation>Warm %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="168"/>
+        <source>Cold %1</source>
+        <translation>Kalt %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="63"/>
         <source>Min %1 K</source>
         <translation>Min %1 K</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="45"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="64"/>
         <source>Max %1 K</source>
         <translation>Max %1 K</translation>
     </message>
@@ -2733,37 +2741,37 @@ Die Rollback-Option ist auch in der Systemsteuerung (Menü Konfiguration) verfü
 <context>
     <name>IOBase</name>
     <message>
-        <location filename="../src/RoomModel.cpp" line="629"/>
+        <location filename="../src/RoomModel.cpp" line="626"/>
         <source>State: Opened.</source>
         <translation>Zustand: Geöffnet.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="631"/>
+        <location filename="../src/RoomModel.cpp" line="628"/>
         <source>State: %1% Opened.</source>
         <translation>Zustand: %1% Geöffnet.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="633"/>
+        <location filename="../src/RoomModel.cpp" line="630"/>
         <source>State: %1% Closed.</source>
         <translation>Zustand: %1% Geschlossen.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="636"/>
+        <location filename="../src/RoomModel.cpp" line="633"/>
         <source>State: Closed.</source>
         <translation>Zustand: Geschlossen.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="639"/>
+        <location filename="../src/RoomModel.cpp" line="636"/>
         <source>Action: Stopped.</source>
         <translation>Aktion: Gestoppt.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="641"/>
+        <location filename="../src/RoomModel.cpp" line="638"/>
         <source>Action: Closing...</source>
         <translation>Aktion: Schließen...</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="643"/>
+        <location filename="../src/RoomModel.cpp" line="640"/>
         <source>Action: Opening...</source>
         <translation>Aktion: Öffnen...</translation>
     </message>

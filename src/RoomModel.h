@@ -221,7 +221,7 @@ public:
     Q_INVOKABLE int sendStringValue(QString value);
     Q_INVOKABLE void sendIntValue(double value);
     //Sent as is: rounding and clamping to the bounds is the caller's job
-    Q_INVOKABLE void sendColorTemp(int kelvin);
+    Q_INVOKABLE int sendColorTemp(int kelvin);
 
     bool getHasColorTemp() const;
     int getColorTemp() const;

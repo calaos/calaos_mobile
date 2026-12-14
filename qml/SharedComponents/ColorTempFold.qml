@@ -30,18 +30,18 @@ Item {
                 Text {
                     text: qsTr("Color temperature")
                     color: root.textColor
-                    font { family: calaosFont.fontFamily; pointSize: 11 }
+                    font { family: calaosFont.fontFamily; pixelSize: Units.dp(14) }
                 }
                 Text {
                     text: Logic.valueText(root.modelData ? root.modelData.colorTemp : 0)
-                    color: Theme.mutedColor
-                    font { family: calaosFont.fontFamily; pointSize: 11 }
+                    color: Theme.colorAlpha(root.textColor, 0.6)
+                    font { family: calaosFont.fontFamily; pixelSize: Units.dp(14) }
                     Layout.fillWidth: true
                 }
                 Text {
                     text: qsTr("Adjust")
                     color: Theme.blueColor
-                    font { family: calaosFont.fontFamily; pointSize: 11 }
+                    font { family: calaosFont.fontFamily; pixelSize: Units.dp(14) }
                 }
                 ClimateIcon {
                     name: root.unfolded ? "chevronU" : "chevronD"

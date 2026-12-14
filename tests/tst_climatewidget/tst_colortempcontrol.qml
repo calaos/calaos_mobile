@@ -208,6 +208,79 @@ TestCase {
         mouseRelease(slider, slider.width * 0.7, slider.height / 2)
     }
 
+    function test_refusedSetCtBringsTheHandleBackAtOnce() {
+        var f = frameOf(controlComponent, { modelData: ct("r", "light_dimmer", 3000, "temp") })
+        harness.clearSent()
+        var slider = drag(f, 0.5, 0.9)
+        verify(f.item.pendingK > 4000)
+        var seq = harness.seqs()[0]
+        verify(seq > 0, "set_ct must be numbered")
+        //the answer of another command does not release the hold
+        harness.pushAnswer(f.item.modelData.ioId, seq + 1, false)
+        verify(f.item.pendingK > 4000)
+        harness.pushAnswer(f.item.modelData.ioId, seq, false)
+        compare(f.item.pendingK, 0)
+        compare(Math.round(slider.value), 3000)
+        compare(kelvinTexts(f.item, [])[0], "3000 K")
+    }
+
+    function test_acceptedSetCtKeepsTheHold() {
+        var f = frameOf(controlComponent, { modelData: ct("a", "light_dimmer", 3000, "temp") })
+        harness.clearSent()
+        drag(f, 0.5, 0.9)
+        var held = f.item.pendingK
+        harness.pushAnswer(f.item.modelData.ioId, harness.seqs()[0], true)
+        compare(f.item.pendingK, held)
+    }
+
+    function test_handleStaysAfterReleaseOnUnknownValue() {
+        var f = frameOf(controlComponent, { modelData: ct("uh", "light_dimmer", 0, "temp") })
+        var slider = drag(f, 0.5, 0.7)
+        verify(f.item.pendingK > 0)
+        verify(slider.handle.visible)
+        compare(kelvinTexts(f.item, []).length, 1)
+    }
+
+    function findText(item, str) {
+        if (item.text === str)
+            return item
+        for (var i = 0; i < item.children.length; i++) {
+            var r = findText(item.children[i], str)
+            if (r)
+                return r
+        }
+        return null
+    }
+
+    //On a light background the captions and the inactive chips must follow
+    //textColor instead of the fixed muted grey.
+    function test_secondaryTextFollowsTextColor() {
+        var f = frameOf(controlComponent, { modelData: ct("tc", "light_dimmer", 3300, "temp"),
+                                            textColor: "#202020" })
+        var cap = findText(f.item, "Warm 2200")
+        verify(cap)
+        verify(cap.color.r < 0.3, "caption r=" + cap.color.r)
+        var chip = findText(f.item, "Warm 2700 K")
+        verify(chip)
+        verify(chip.color.r < 0.3, "chip r=" + chip.color.r)
+    }
+
+    //Bounds 2700-2720 put the Warm and Max chips within 1 % of each other.
+    function test_oneChipLitOnCloseBounds() {
+        var f = frameOf(controlComponent, { modelData: bounded("cb", 2700, 2720, 2710) })
+        compare(chipsOn(f.item).length, 1)
+    }
+
+    function test_railCaptionsHaveNoKelvinUnit() {
+        var f = frameOf(controlComponent, { modelData: ct("cap", "light_dimmer", 3300, "temp") })
+        verify(findText(f.item, "Warm 2200"))
+        verify(findText(f.item, "Cold 6500"))
+        verify(!findText(f.item, "Warm 2200 K"))
+        verify(findText(f.item, "Cold 6500 K"))
+        //the chips keep their unit (the cold chip sits on the upper bound)
+        verify(findText(f.item, "Warm 2700 K"))
+    }
+
     function test_shotsDimmer() {
         if (shotsDir === "")
             skip("no COLORTEMP_SHOTS_DIR")
@@ -254,5 +327,81 @@ TestCase {
         verify(pw)
         waitForRendering(pw)
         shot(pw, "rgb-picker-white-mode.png")
+    }
+
+    function unfold(f) {
+        for (var i = 0; i < f.item.children.length; i++)
+            if (f.item.children[i].unfolded !== undefined)
+                f.item.children[i].unfolded = true
+        waitForRendering(f)
+    }
+
+    function bounded(id, min, max, kelvin) {
+        var extra = { color_temp_min: String(min), color_temp_max: String(max), color_mode: "temp" }
+        if (kelvin > 0)
+            extra.color_temp = String(kelvin)
+        return lamp(id, "light_dimmer", extra)
+    }
+
+    function test_shotsNarrowBounds() {
+        if (shotsDir === "")
+            skip("no COLORTEMP_SHOTS_DIR")
+        shot(frameOf(controlComponent, { modelData: bounded("n1", 3000, 5000, 4000) }), "ct-narrow-3000-5000.png")
+        var two = frameOf(controlComponent, { modelData: bounded("n2", 2200, 3500, 3500) })
+        compare(chipsOn(two.item).length, 1)
+        shot(two, "ct-narrow-2200-3500-single-max.png")
+        var near = frameOf(controlComponent, { modelData: bounded("n3", 2200, 4030, 4015) })
+        compare(chipsOn(near.item).length, 1)
+        shot(near, "ct-close-chips-one-lit.png")
+        var light = frameOf(controlComponent, { modelData: ct("n4", "light_dimmer", 3300, "temp"),
+                                                textColor: "#202020" })
+        light.color = "#f2f2f2"
+        shot(light, "ct-light-background.png")
+    }
+
+    function test_shotsUnknown() {
+        if (shotsDir === "")
+            skip("no COLORTEMP_SHOTS_DIR")
+        var d = frameOf(dimmerComponent, { modelData: lamp("k1", "light_dimmer",
+            { state: "80", color_temp_min: "2200", color_temp_max: "6500", color_mode: "temp" }) })
+        shot(d, "dimmer-unknown-folded.png")
+        unfold(d)
+        shot(d, "dimmer-unknown-unfolded.png")
+        var f = frameOf(controlComponent, { modelData: ct("k2", "light_dimmer", 0, "temp") })
+        var slider = drag(f, 0.5, 0.7)
+        verify(slider.handle.visible)
+        shot(f, "ct-unknown-after-release.png")
+    }
+
+    function test_shotsRefusal() {
+        if (shotsDir === "")
+            skip("no COLORTEMP_SHOTS_DIR")
+        var f = frameOf(controlComponent, { modelData: ct("rf", "light_dimmer", 3000, "temp") })
+        harness.clearSent()
+        drag(f, 0.5, 0.9)
+        verify(f.item.pendingK > 4000)
+        shot(f, "ct-set-ct-held.png")
+        harness.pushAnswer(f.item.modelData.ioId, harness.seqs()[0], false)
+        compare(f.item.pendingK, 0)
+        shot(f, "ct-set-ct-refused.png")
+    }
+
+    function test_shotsRgbOffAndUnknown() {
+        if (shotsDir === "")
+            skip("no COLORTEMP_SHOTS_DIR")
+        var off = frameOf(rgbComponent, { modelData: lamp("ro", "light_rgb",
+            { state: "false", color_temp_min: "2200", color_temp_max: "6500", color_mode: "temp", color_temp: "3200" }) })
+        shot(off, "rgb-item-white-mode-off.png")
+        var pu = createTemporaryObject(pickerComponent, tc, { itemColor: ct("pu", "light_rgb", 0, "temp") })
+        verify(pu)
+        waitForRendering(pu)
+        shot(pu, "rgb-picker-white-mode-unknown.png")
+        pu.destroy()
+        wait(50)
+        var po = createTemporaryObject(pickerComponent, tc, { itemColor: lamp("po", "light_rgb",
+            { state: "false", color_temp_min: "3000", color_temp_max: "5000", color_mode: "temp", color_temp: "4000" }) })
+        verify(po)
+        waitForRendering(po)
+        shot(po, "rgb-picker-white-mode-off-narrow.png")
     }
 }

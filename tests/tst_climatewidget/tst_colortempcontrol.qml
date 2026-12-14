@@ -208,6 +208,65 @@ TestCase {
         mouseRelease(slider, slider.width * 0.7, slider.height / 2)
     }
 
+    function test_refusedSetCtBringsTheHandleBackAtOnce() {
+        var f = frameOf(controlComponent, { modelData: ct("r", "light_dimmer", 3000, "temp") })
+        harness.clearSent()
+        var slider = drag(f, 0.5, 0.9)
+        verify(f.item.pendingK > 4000)
+        var seq = harness.seqs()[0]
+        verify(seq > 0, "set_ct must be numbered")
+        //the answer of another command does not release the hold
+        harness.pushAnswer(f.item.modelData.ioId, seq + 1, false)
+        verify(f.item.pendingK > 4000)
+        harness.pushAnswer(f.item.modelData.ioId, seq, false)
+        compare(f.item.pendingK, 0)
+        compare(Math.round(slider.value), 3000)
+        compare(kelvinTexts(f.item, [])[0], "3000 K")
+    }
+
+    function test_acceptedSetCtKeepsTheHold() {
+        var f = frameOf(controlComponent, { modelData: ct("a", "light_dimmer", 3000, "temp") })
+        harness.clearSent()
+        drag(f, 0.5, 0.9)
+        var held = f.item.pendingK
+        harness.pushAnswer(f.item.modelData.ioId, harness.seqs()[0], true)
+        compare(f.item.pendingK, held)
+    }
+
+    function test_handleStaysAfterReleaseOnUnknownValue() {
+        var f = frameOf(controlComponent, { modelData: ct("uh", "light_dimmer", 0, "temp") })
+        var slider = drag(f, 0.5, 0.7)
+        verify(f.item.pendingK > 0)
+        verify(slider.handle.visible)
+        compare(kelvinTexts(f.item, []).length, 1)
+    }
+
+    function findText(item, str) {
+        if (item.text === str)
+            return item
+        for (var i = 0; i < item.children.length; i++) {
+            var r = findText(item.children[i], str)
+            if (r)
+                return r
+        }
+        return null
+    }
+
+    //On a light background the captions and the inactive chips must follow
+    //textColor instead of the fixed muted grey.
+    function test_secondaryTextFollowsTextColor() {
+        var f = frameOf(controlComponent, { modelData: ct("tc", "light_dimmer", 3300, "temp"),
+                                            textColor: "#202020" })
+        var cap = findText(f.item, "Warm 2200 K")
+        verify(cap)
+        verify(cap.color.r < 0.3, "caption r=" + cap.color.r)
+        var chip = findText(f.item, "Warm 2700 K")
+        if (!chip)
+            chip = findText(f.item, "Warm")
+        verify(chip)
+        verify(chip.color.r < 0.3, "chip r=" + chip.color.r)
+    }
+
     function test_shotsDimmer() {
         if (shotsDir === "")
             skip("no COLORTEMP_SHOTS_DIR")

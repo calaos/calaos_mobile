@@ -477,6 +477,49 @@ private slots:
         QCOMPARE(spy.count(), 2);
     }
 
+    void sendColorTempIsNumbered()
+    {
+        QScopedPointer<IOBase> io(makeVarString(IOBase::IOOutput));
+        QSignalSpy spy(io.data(), &IOBase::commandAnswered);
+
+        QCOMPARE(io->sendColorTemp(3200), 1);
+        QCOMPARE(io->sendColorTemp(3300), 2);
+        QCOMPARE(con->sent.at(0).seq, 1);
+        QCOMPARE(con->sent.at(1).seq, 2);
+        emit con->eventCommandAnswered(QStringLiteral("io_str_1"), 2, false);
+        QCOMPARE(spy.count(), 1);
+    }
+
+    void colorTempTypedFieldsAreParsed()
+    {
+        QScopedPointer<IOBase> io(new IOBase(nullptr, con, IOBase::IOOutput));
+        QVariantMap data;
+        data["id"] = QStringLiteral("light_1");
+        data["name"] = QStringLiteral("Lampe");
+        data["gui_type"] = QStringLiteral("light_rgb");
+        data["hits"] = QStringLiteral("0");
+        data["io_style"] = QString();
+        data["unit"] = QString();
+        data["rw"] = QStringLiteral("true");
+        data["value_warning"] = QStringLiteral("false");
+        data["color_temp_min"] = 2200;
+        data["color_temp_max"] = 6500.0;
+        data["color_temp"] = 4000;
+        io->load(data);
+
+        QVERIFY(io->getHasColorTemp());
+        QCOMPARE(io->getColorTempMin(), 2200);
+        QCOMPARE(io->getColorTempMax(), 6500);
+        QCOMPARE(io->getColorTemp(), 4000);
+
+        data["color_temp_min"] = 3000;
+        data["color_temp_max"] = 3000;
+        data["color_temp"] = QStringLiteral("junk");
+        io->load(data);
+        QVERIFY(!io->getHasColorTemp());
+        QCOMPARE(io->getColorTemp(), 0);
+    }
+
     void sendColorTempSendsSetCt()
     {
         QScopedPointer<IOBase> io(makeVarString(IOBase::IOOutput));

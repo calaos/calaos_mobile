@@ -48,6 +48,23 @@ TestCase {
         compare(hi.filter(function (c) { return Logic.chipActive(c, 4000) }).length, 1)
     }
 
+    //Two chips less than 1 % apart: only the closest one lights
+    function test_activeChipIsSingleOnCloseBounds() {
+        var c = Logic.chips(2700, 2720)
+        compare(c.length, 2)
+        compare(Logic.activeChip(c, 2706), 0)
+        compare(Logic.activeChip(c, 2714), 1)
+        compare(Logic.activeChip(c, 2000), -1)
+        compare(Logic.activeChip(c, 0), -1)
+    }
+
+    function test_activeChipOnFullRange() {
+        var c = Logic.chips(2200, 6500)
+        compare(Logic.activeChip(c, 2703), 0)
+        compare(Logic.activeChip(c, 6494), 2)
+        compare(Logic.activeChip(c, 3300), -1)
+    }
+
     function test_chipActive() {
         var c = Logic.chips(2200, 6500)
         verify(Logic.chipActive(c[0], 2700))

@@ -25,6 +25,6 @@ RowLayout {
         visible: root.white
         text: Logic.valueText(root.modelData ? root.modelData.colorTemp : 0)
         color: Theme.mutedColor
-        font { family: calaosFont.fontFamily; pointSize: 11 }
+        font { family: calaosFont.fontFamily; pixelSize: Units.dp(14) }
     }
 }

@@ -997,7 +997,6 @@
     <name>ColorTempControl</name>
     <message>
         <location filename="../qml/SharedComponents/ColorTempControl.qml" line="41"/>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="142"/>
         <source>Warm %1 K</source>
         <translation>Warm %1 K</translation>
     </message>
@@ -1008,9 +1007,18 @@
     </message>
     <message>
         <location filename="../qml/SharedComponents/ColorTempControl.qml" line="43"/>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="148"/>
         <source>Cold %1 K</source>
         <translation>Kalt %1 K</translation>
+    </message>
+    <message>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="162"/>
+        <source>Warm %1</source>
+        <translation>Warm %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="168"/>
+        <source>Cold %1</source>
+        <translation>Kalt %1</translation>
     </message>
     <message>
         <location filename="../qml/SharedComponents/ColorTempControl.qml" line="44"/>

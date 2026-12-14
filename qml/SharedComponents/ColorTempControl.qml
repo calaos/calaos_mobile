@@ -159,13 +159,13 @@ Item {
             Layout.rightMargin: Units.dp(4)
 
             Text {
-                text: qsTr("Warm %1 K").arg(root.minK)
+                text: qsTr("Warm %1").arg(root.minK)
                 color: root.secondaryColor
                 font { family: calaosFont.fontFamily; pixelSize: Units.dp(11) }
             }
             Item { Layout.fillWidth: true }
             Text {
-                text: qsTr("Cold %1 K").arg(root.maxK)
+                text: qsTr("Cold %1").arg(root.maxK)
                 color: root.secondaryColor
                 font { family: calaosFont.fontFamily; pixelSize: Units.dp(11) }
             }

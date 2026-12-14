@@ -34,7 +34,7 @@ Item {
                 }
                 Text {
                     text: Logic.valueText(root.modelData ? root.modelData.colorTemp : 0)
-                    color: Theme.mutedColor
+                    color: Theme.colorAlpha(root.textColor, 0.6)
                     font { family: calaosFont.fontFamily; pixelSize: Units.dp(14) }
                     Layout.fillWidth: true
                 }

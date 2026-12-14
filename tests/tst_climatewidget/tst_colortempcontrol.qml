@@ -261,10 +261,24 @@ TestCase {
         verify(cap)
         verify(cap.color.r < 0.3, "caption r=" + cap.color.r)
         var chip = findText(f.item, "Warm 2700 K")
-        if (!chip)
-            chip = findText(f.item, "Warm")
         verify(chip)
         verify(chip.color.r < 0.3, "chip r=" + chip.color.r)
+    }
+
+    //Bounds 2700-2720 put the Warm and Min chips within 1 % of each other.
+    function test_oneChipLitOnCloseBounds() {
+        var f = frameOf(controlComponent, { modelData: bounded("cb", 2700, 2720, 2710) })
+        compare(chipsOn(f.item).length, 1)
+    }
+
+    function test_railCaptionsHaveNoKelvinUnit() {
+        var f = frameOf(controlComponent, { modelData: ct("cap", "light_dimmer", 3300, "temp") })
+        verify(findText(f.item, "Warm 2200"))
+        verify(findText(f.item, "Cold 6500"))
+        verify(!findText(f.item, "Warm 2200 K"))
+        verify(!findText(f.item, "Cold 6500 K"))
+        //the chips keep their unit
+        verify(findText(f.item, "Warm 2700 K"))
     }
 
     function test_shotsDimmer() {

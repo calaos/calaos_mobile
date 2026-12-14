@@ -257,7 +257,7 @@ TestCase {
     function test_secondaryTextFollowsTextColor() {
         var f = frameOf(controlComponent, { modelData: ct("tc", "light_dimmer", 3300, "temp"),
                                             textColor: "#202020" })
-        var cap = findText(f.item, "Warm 2200 K")
+        var cap = findText(f.item, "Warm 2200")
         verify(cap)
         verify(cap.color.r < 0.3, "caption r=" + cap.color.r)
         var chip = findText(f.item, "Warm 2700 K")
@@ -276,8 +276,8 @@ TestCase {
         verify(findText(f.item, "Warm 2200"))
         verify(findText(f.item, "Cold 6500"))
         verify(!findText(f.item, "Warm 2200 K"))
-        verify(!findText(f.item, "Cold 6500 K"))
-        //the chips keep their unit
+        verify(findText(f.item, "Cold 6500 K"))
+        //the chips keep their unit (the cold chip sits on the upper bound)
         verify(findText(f.item, "Warm 2700 K"))
     }
 

@@ -265,7 +265,7 @@ TestCase {
         verify(chip.color.r < 0.3, "chip r=" + chip.color.r)
     }
 
-    //Bounds 2700-2720 put the Warm and Min chips within 1 % of each other.
+    //Bounds 2700-2720 put the Warm and Max chips within 1 % of each other.
     function test_oneChipLitOnCloseBounds() {
         var f = frameOf(controlComponent, { modelData: bounded("cb", 2700, 2720, 2710) })
         compare(chipsOn(f.item).length, 1)

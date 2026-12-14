@@ -36,7 +36,7 @@ Item {
 
     //A refused set_ct brings the handle back at once instead of after 4 s
     Connections {
-        target: root.modelData
+        target: root.modelData ?? null
         ignoreUnknownSignals: true
         function onCommandAnswered(seq, ok) {
             if (!ok && root.pendingK > 0 && seq === root.pendingSeq) {

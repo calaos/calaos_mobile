@@ -996,17 +996,17 @@
 <context>
     <name>ColorTempControl</name>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="41"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="60"/>
         <source>Warm %1 K</source>
         <translation>Chaud %1 K</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="42"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="61"/>
         <source>Neutral %1 K</source>
         <translation>Neutre %1 K</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="43"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="62"/>
         <source>Cold %1 K</source>
         <translation>Froid %1 K</translation>
     </message>
@@ -1021,12 +1021,12 @@
         <translation>Froid %1</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="44"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="63"/>
         <source>Min %1 K</source>
         <translation>Min %1 K</translation>
     </message>
     <message>
-        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="45"/>
+        <location filename="../qml/SharedComponents/ColorTempControl.qml" line="64"/>
         <source>Max %1 K</source>
         <translation>Max %1 K</translation>
     </message>
@@ -2741,37 +2741,37 @@ L&apos;option de retour en arrière est également disponible dans le Panneau de
 <context>
     <name>IOBase</name>
     <message>
-        <location filename="../src/RoomModel.cpp" line="629"/>
+        <location filename="../src/RoomModel.cpp" line="626"/>
         <source>State: Opened.</source>
         <translation>Statut: Ouvert.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="631"/>
+        <location filename="../src/RoomModel.cpp" line="628"/>
         <source>State: %1% Opened.</source>
         <translation>Statut: %1% Ouvert.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="633"/>
+        <location filename="../src/RoomModel.cpp" line="630"/>
         <source>State: %1% Closed.</source>
         <translation>Statut: %1% Fermé.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="636"/>
+        <location filename="../src/RoomModel.cpp" line="633"/>
         <source>State: Closed.</source>
         <translation>Statut: Fermé.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="639"/>
+        <location filename="../src/RoomModel.cpp" line="636"/>
         <source>Action: Stopped.</source>
         <translation>Action: Arrêté.</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="641"/>
+        <location filename="../src/RoomModel.cpp" line="638"/>
         <source>Action: Closing...</source>
         <translation>Action: Fermeture...</translation>
     </message>
     <message>
-        <location filename="../src/RoomModel.cpp" line="643"/>
+        <location filename="../src/RoomModel.cpp" line="640"/>
         <source>Action: Opening...</source>
         <translation>Action: Ouverture...</translation>
     </message>
